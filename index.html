@@ -1,18 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>INDOFRENCH sleep Products | Latex Foam | Made in India | Customized Orthopedic mattress</title>
-  <meta name="description" content="INDOFRENCH sleep Products - 100% Natural Latex Mattresses, Pillows, Cushions, Hospital & Hotel Beds. Made in India since 1979 with Dunlop process and 3000+ pincore air holes.">
+  <link rel="icon" type="image/png" href="assets/fav.png">
+  <link rel="apple-touch-icon" href="assets/fav.png">
+  <title>INDOFRENCH® | 100% Natural Latex Pincore Mattress — Hard &amp; Soft Double Side Option</title>
+  <meta name="description"
+    content="INDOFRENCH® 100% Natural Latex Pincore Mattress — As Cool As Cotton. Hard &amp; Soft Double Side Option with 3500 air passes of 10mm @ 20mm pitch, Three Time Purification, TTP Process &amp; Antioxidant. In-House Processing, Rubber Board License: M220062, Made in India, 10 Years Guarantee.">
 
   <!-- Google Fonts & Font Awesome Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <!-- Stylesheet with Cache Buster -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.0/dist/aos.css">
   <link rel="stylesheet" href="css/styles.css?v=20260921_4">
 
   <!-- CRITICAL INLINE STYLES FOR GUARANTEED RENDERING -->
@@ -54,6 +61,7 @@
       0% {
         transform: translate3d(0, 0, 0);
       }
+
       100% {
         transform: translate3d(-50%, 0, 0);
       }
@@ -173,9 +181,11 @@
         height: 70px !important;
         padding: 0 16px !important;
       }
+
       .hamburger-btn {
         display: flex !important;
       }
+
       .nav-menu {
         display: none !important;
         position: absolute !important;
@@ -187,17 +197,20 @@
         align-items: flex-start !important;
         padding: 20px 24px !important;
         gap: 16px !important;
-        box-shadow: 0 10px 25px rgba(0,0,0,0.1) !important;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
         border-bottom: 1px solid #E2E8F0 !important;
         z-index: 1000 !important;
       }
+
       .nav-menu.open {
         display: flex !important;
       }
+
       .btn-locate-store {
         padding: 8px 14px !important;
         font-size: 13px !important;
       }
+
       .btn-contact-header {
         padding: 8px 14px !important;
         font-size: 13px !important;
@@ -381,12 +394,15 @@
         max-width: 500px !important;
         height: 440px !important;
       }
+
       .good-mattress-gallery .card-tall {
         height: 420px !important;
       }
+
       .good-mattress-gallery .card-top {
         height: 200px !important;
       }
+
       .good-mattress-gallery .card-bottom {
         height: 210px !important;
       }
@@ -396,23 +412,257 @@
       .good-mattress-gallery {
         height: 330px !important;
       }
+
       .good-mattress-gallery .card-tall {
         height: 320px !important;
         width: 56% !important;
       }
+
       .good-mattress-gallery .card-top {
         height: 150px !important;
         width: 50% !important;
       }
+
       .good-mattress-gallery .card-bottom {
         height: 155px !important;
         width: 56% !important;
         left: 8px !important;
       }
     }
+
+    /* Flyer Highlights Showcase Section */
+    .flyer-highlights-section {
+      background: linear-gradient(180deg, #ffffff 0%, #f4f8f5 100%);
+      padding: 64px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .flyer-top-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 24px 32px;
+      box-shadow: 0 10px 30px rgba(0, 43, 115, 0.06);
+      margin-bottom: 32px;
+    }
+
+    .flyer-brand-badges {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .made-in-india-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9999px;
+      padding: 8px 16px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: #002b73;
+    }
+
+    .made-in-india-pill img {
+      height: 30px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .license-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ecfdf5;
+      border: 1.5px solid #86efac;
+      color: #166534;
+      border-radius: 9999px;
+      padding: 8px 16px;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .flyer-headline-center {
+      text-align: center;
+      max-width: 920px;
+      margin: 0 auto 36px;
+    }
+
+    .flyer-double-side-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(90deg, #1c7a01 0%, #002b73 100%);
+      color: #ffffff;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.8px;
+      padding: 8px 22px;
+      border-radius: 9999px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .flyer-headline-center h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      font-weight: 800;
+      color: #002b73;
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .flyer-headline-center p {
+      font-size: 1.04rem;
+      color: #334155;
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    .flyer-pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+
+    .flyer-pillar-card {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-top: 4px solid #1c7a01;
+      border-radius: 14px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .flyer-pillar-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(28, 122, 1, 0.12);
+    }
+
+    .flyer-pillar-icon {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: #ecfdf5;
+      color: #1c7a01;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      border: 1px solid #bbf7d0;
+    }
+
+    .flyer-pillar-card h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #002b73;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .flyer-pillar-card p {
+      font-size: 0.9rem;
+      color: #475569;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .flyer-benefits-strip {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 12px;
+      background: #002b73;
+      padding: 26px 20px;
+      border-radius: 18px;
+      color: #ffffff;
+    }
+
+    .flyer-benefit-box {
+      text-align: center;
+      padding: 10px 6px;
+      border-right: 1px dashed rgba(255, 255, 255, 0.22);
+    }
+
+    .flyer-benefit-box:last-child {
+      border-right: none;
+    }
+
+    .flyer-benefit-icon {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: rgba(74, 222, 128, 0.16);
+      color: #4ade80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+    }
+
+    .flyer-benefit-box h4 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+      line-height: 1.25;
+      text-transform: uppercase;
+    }
+
+    .flyer-benefit-box span {
+      display: block;
+      font-size: 0.76rem;
+      color: #cbd5e1;
+      line-height: 1.3;
+    }
+
+    @media (max-width: 1100px) {
+      .flyer-pillars-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .flyer-benefits-strip {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .flyer-benefit-box {
+        border-right: none;
+        border-bottom: 1px dashed rgba(255, 255, 255, 0.18);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .flyer-pillars-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .flyer-benefits-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .flyer-top-banner {
+        padding: 18px;
+      }
+    }
   </style>
   <link rel="stylesheet" href="css/responsive.css?v=20260921_4">
 </head>
+
 <body>
 
   <!-- ================= TOP ANNOUNCEMENT TICKER ================= -->
@@ -421,37 +671,37 @@
       <!-- First Half (4 items) -->
       <div class="ticker-phrase">
         <i class="fa-solid fa-bed"></i>
-        <span>Register Your Guarantee Now! | Enjoy Exclusive Benefits | Protect Your Purchase Today</span>
+        <span>100% Natural Latex Pincore Mattress | Hard &amp; Soft Double Side Option | As Cool As Cotton</span>
       </div>
       <div class="ticker-phrase">
-        <i class="fa-solid fa-bed"></i>
-        <span>Register Your Guarantee Now! | Enjoy Exclusive Benefits | Protect Your Purchase Today</span>
+        <i class="fa-solid fa-wind"></i>
+        <span>10mm Pincore • 3500 Air Passes @ 20mm Pitch | Three Time Purification &amp; Antioxidant</span>
       </div>
       <div class="ticker-phrase">
-        <i class="fa-solid fa-bed"></i>
-        <span>Register Your Guarantee Now! | Enjoy Exclusive Benefits | Protect Your Purchase Today</span>
+        <i class="fa-solid fa-certificate"></i>
+        <span>In-House Processing • Rubber Board License: M220062 | Made in India | 10 Years Guarantee*</span>
       </div>
       <div class="ticker-phrase">
-        <i class="fa-solid fa-bed"></i>
-        <span>Register Your Guarantee Now! | Enjoy Exclusive Benefits | Protect Your Purchase Today</span>
+        <i class="fa-solid fa-phone"></i>
+        <span>Call: 94874 74741, 99940 67816 | support@indofrench.in | www.indofrench.in</span>
       </div>
 
       <!-- Second Duplicate Half for 100% Seamless Infinite CSS Loop (4 items) -->
       <div class="ticker-phrase">
         <i class="fa-solid fa-bed"></i>
-        <span>Register Your Guarantee Now! | Enjoy Exclusive Benefits | Protect Your Purchase Today</span>
+        <span>100% Natural Latex Pincore Mattress | Hard &amp; Soft Double Side Option | As Cool As Cotton</span>
       </div>
       <div class="ticker-phrase">
-        <i class="fa-solid fa-bed"></i>
-        <span>Register Your Guarantee Now! | Enjoy Exclusive Benefits | Protect Your Purchase Today</span>
+        <i class="fa-solid fa-wind"></i>
+        <span>10mm Pincore • 3500 Air Passes @ 20mm Pitch | Three Time Purification &amp; Antioxidant</span>
       </div>
       <div class="ticker-phrase">
-        <i class="fa-solid fa-bed"></i>
-        <span>Register Your Guarantee Now! | Enjoy Exclusive Benefits | Protect Your Purchase Today</span>
+        <i class="fa-solid fa-certificate"></i>
+        <span>In-House Processing • Rubber Board License: M220062 | Made in India | 10 Years Guarantee*</span>
       </div>
       <div class="ticker-phrase">
-        <i class="fa-solid fa-bed"></i>
-        <span>Register Your Guarantee Now! | Enjoy Exclusive Benefits | Protect Your Purchase Today</span>
+        <i class="fa-solid fa-phone"></i>
+        <span>Call: 94874 74741, 99940 67816 | support@indofrench.in | www.indofrench.in</span>
       </div>
     </div>
   </div>
@@ -461,14 +711,15 @@
     <div class="header-inner">
       <!-- Indofrench Logo Matching Official Brand Asset -->
       <a href="#" class="brand-logo" aria-label="Indofrench Home">
-        <img src="assets/download_from_wix/logo/LOGO-FINAL png.png" alt="INDOFRENCH Natural Latex Mattress" class="header-logo-img" style="height: 54px; width: auto; object-fit: contain; display: block;">
+        <img src="assets/new-logo.png" alt="INDOFRENCH Natural Latex Mattress" class="header-logo-img"
+          style="height: 54px; width: auto; object-fit: contain; display: block;">
       </a>
 
       <!-- Main Navigation Menu -->
       <nav class="nav-menu" id="navMenu">
         <a href="#hero" class="nav-link active-home">Home</a>
         <a href="aboutus.html" class="nav-link">About us</a>
-        
+
         <!-- Products Dropdown -->
         <div class="nav-item-dropdown">
           <a href="products.html" class="nav-link">
@@ -524,244 +775,53 @@
 
   <!-- ================= HERO SECTION (CLEAN 50/50 SPLIT CAROUSEL) ================= -->
   <section class="hero-section" id="hero">
-    
+
     <!-- Hero Carousel Wrapper with 3 Slides -->
     <div class="hero-carousel-container" id="heroCarousel">
-      
-      <!-- SLIDE 1: Sleep Healthier, Live Brighter -->
-      <div class="hero-slide active" data-slide="0" style="background-image: url('assets/hero-nature-bg.jpg');">
+
+      <!-- HERO BANNER -->
+      <div class="hero-slide active" data-slide="0" style="background-image: url('assets/hero-banner.png');">
         <div class="hero-slide-overlay"></div>
         <div class="hero-slide-container">
-          <div class="hero-content-wrap">
-            <div class="hero-tag-row">
-              <span class="hero-tag-text">NATURAL LATEX MATTRESSES</span>
-              <span class="hero-tag-line"></span>
-            </div>
-
-            <h1 class="hero-main-title">
-              <span class="title-line-navy">Sleep Healthier</span>
-              <span class="title-line-green">Live Brighter</span>
-            </h1>
-
-            <p class="hero-main-desc">
-              Designed for superior air circulation, our natural latex mattresses keep you cool, comfortable and pain-free &mdash; night after night.
-            </p>
-
-            <div class="hero-features-strip">
-              <div class="hero-feat-item">
-                <div class="feat-icon-bubble">
-                  <i class="fa-solid fa-leaf"></i>
-                </div>
-                <div class="feat-label">
-                  <span class="label-top">100%</span>
-                  <span class="label-bottom">Natural Latex</span>
-                </div>
+          <!-- Left Side: Feature Card Slider -->
+          <div class="hero-feature-slider" aria-label="Key Features Slider">
+            <div class="hfc-track">
+              <div class="hero-feature-card active">
+                <span class="hfc-badge">Feature 01 / 04</span>
+                <div class="hfc-icon-box"><i class="fa-solid fa-braille"></i></div>
+                <h3 class="hfc-title">10 MM PINCORE</h3>
+                <p class="hfc-subtitle">Enhanced Heat Diminishing</p>
               </div>
-
-              <div class="hero-feat-item">
-                <div class="feat-icon-bubble">
-                  <i class="fa-solid fa-wind"></i>
-                </div>
-                <div class="feat-label">
-                  <span class="label-top">Enhanced</span>
-                  <span class="label-bottom">Air Circulation</span>
-                </div>
+              <div class="hero-feature-card">
+                <span class="hfc-badge">Feature 02 / 04</span>
+                <div class="hfc-icon-box"><i class="fa-solid fa-wind"></i></div>
+                <h3 class="hfc-title">10 MM 3500 AIR PASSES</h3>
+                <p class="hfc-subtitle">Superior Air Circulation</p>
               </div>
-
-              <div class="hero-feat-item">
-                <div class="feat-icon-bubble">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 2v20M8 5h8M7 9h10M8 13h8M7 17h10M8 21h8" />
-                  </svg>
-                </div>
-                <div class="feat-label">
-                  <span class="label-top">Better</span>
-                  <span class="label-bottom">Spinal Support</span>
-                </div>
+              <div class="hero-feature-card">
+                <span class="hfc-badge">Feature 03 / 04</span>
+                <div class="hfc-icon-box"><i class="fa-solid fa-leaf"></i></div>
+                <h3 class="hfc-title">THREE TIME</h3>
+                <p class="hfc-subtitle">Purification Process</p>
               </div>
-
-              <div class="hero-feat-item">
-                <div class="feat-icon-bubble">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                  </svg>
-                </div>
-                <div class="feat-label">
-                  <span class="label-top">Durable &amp;</span>
-                  <span class="label-bottom">Long Lasting</span>
-                </div>
+              <div class="hero-feature-card">
+                <span class="hfc-badge">Feature 04 / 04</span>
+                <div class="hfc-icon-box"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3 class="hfc-title">TTP PROCESS &amp; ANTIOXIDANT</h3>
+                <p class="hfc-subtitle">Ensure Durability</p>
               </div>
             </div>
-
-            <div class="hero-cta-row">
-              <a href="#popular-products" class="btn-hero-explore">
-                <span>Explore Our Mattresses</span>
-                <i class="fa-solid fa-arrow-right"></i>
-              </a>
-              <a href="#hero-video" class="btn-hero-watch">
-                <span class="watch-icon-circle"><i class="fa-solid fa-play"></i></span>
-                <span>Watch Our Story</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- SLIDE 2: Ergonomic Spinal Support -->
-      <div class="hero-slide" data-slide="1" style="background-image: url('assets/hero-slide-2.jpg');">
-        <div class="hero-slide-overlay"></div>
-        <div class="hero-slide-container">
-          <div class="hero-content-wrap">
-            <div class="hero-tag-row">
-              <span class="hero-tag-text">100% ORGANIC DUNLOP PROCESS</span>
-              <span class="hero-tag-line"></span>
-            </div>
-
-            <h2 class="hero-main-title">
-              <span class="title-line-navy">Ergonomic Spinal Support</span>
-              <span class="title-line-green">Wake Up Completely Pain-Free</span>
-            </h2>
-
-            <p class="hero-main-desc">
-              Engineered to adapt precisely to your body's natural curvature, relieving pressure points across your spine, neck, and hips for deeply restorative, healthy sleep.
-            </p>
-
-            <div class="hero-features-strip">
-              <div class="hero-feat-item">
-                <div class="feat-icon-bubble">
-                  <i class="fa-solid fa-hand-holding-heart"></i>
-                </div>
-                <div class="feat-label">
-                  <span class="label-top">Orthopedic</span>
-                  <span class="label-bottom">Body Contouring</span>
-                </div>
+            <div class="hfc-controls">
+              <button type="button" class="hfc-nav-btn hfc-prev" aria-label="Previous Feature"><i
+                  class="fa-solid fa-chevron-left"></i></button>
+              <div class="hfc-dots">
+                <button type="button" class="hfc-dot active" data-card="0" aria-label="Feature 1"></button>
+                <button type="button" class="hfc-dot" data-card="1" aria-label="Feature 2"></button>
+                <button type="button" class="hfc-dot" data-card="2" aria-label="Feature 3"></button>
+                <button type="button" class="hfc-dot" data-card="3" aria-label="Feature 4"></button>
               </div>
-
-              <div class="hero-feat-item">
-                <div class="feat-icon-bubble">
-                  <i class="fa-solid fa-circle-check"></i>
-                </div>
-                <div class="feat-label">
-                  <span class="label-top">Zero Pain</span>
-                  <span class="label-bottom">Pressure Relief</span>
-                </div>
-              </div>
-
-              <div class="hero-feat-item">
-                <div class="feat-icon-bubble">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 2v20M8 5h8M7 9h10M8 13h8M7 17h10M8 21h8" />
-                  </svg>
-                </div>
-                <div class="feat-label">
-                  <span class="label-top">Spinal</span>
-                  <span class="label-bottom">Alignment</span>
-                </div>
-              </div>
-
-              <div class="hero-feat-item">
-                <div class="feat-icon-bubble">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="8" r="7"/>
-                    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
-                  </svg>
-                </div>
-                <div class="feat-label">
-                  <span class="label-top">Certified</span>
-                  <span class="label-bottom">Dunlop Foam</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="hero-cta-row">
-              <a href="#popular-products" class="btn-hero-explore">
-                <span>View Orthopedic Mattresses</span>
-                <i class="fa-solid fa-arrow-right"></i>
-              </a>
-              <a href="#hero-video" class="btn-hero-watch">
-                <span class="watch-icon-circle"><i class="fa-solid fa-play"></i></span>
-                <span>Watch Our Story</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- SLIDE 3: Pure Natural Latex Comfort -->
-      <div class="hero-slide" data-slide="2" style="background-image: url('assets/hero-slide-3.jpg');">
-        <div class="hero-slide-overlay"></div>
-        <div class="hero-slide-container">
-          <div class="hero-content-wrap">
-            <div class="hero-tag-row">
-              <span class="hero-tag-text">CRAFTED IN INDIA SINCE 1979</span>
-              <span class="hero-tag-line"></span>
-            </div>
-
-            <h2 class="hero-main-title">
-              <span class="title-line-navy">Pure Natural Latex Comfort</span>
-              <span class="title-line-green">Guaranteed For 10+ Years</span>
-            </h2>
-
-            <p class="hero-main-desc">
-              Naturally hypoallergenic, dust-mite resistant, and zero chemical toxicity. Stay cool in hot summers and cozy in winter with open-cell natural rubber pin-core ventilation.
-            </p>
-
-            <div class="hero-features-strip">
-              <div class="hero-feat-item">
-                <div class="feat-icon-bubble">
-                  <i class="fa-solid fa-leaf"></i>
-                </div>
-                <div class="feat-label">
-                  <span class="label-top">Chemical-Free</span>
-                  <span class="label-bottom">100% Organic</span>
-                </div>
-              </div>
-
-              <div class="hero-feat-item">
-                <div class="feat-icon-bubble">
-                  <i class="fa-solid fa-snowflake"></i>
-                </div>
-                <div class="feat-label">
-                  <span class="label-top">Cooling</span>
-                  <span class="label-bottom">Thermo-Balance</span>
-                </div>
-              </div>
-
-              <div class="hero-feat-item">
-                <div class="feat-icon-bubble">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                  </svg>
-                </div>
-                <div class="feat-label">
-                  <span class="label-top">Hypoallergenic</span>
-                  <span class="label-bottom">Dust-Mite Free</span>
-                </div>
-              </div>
-
-              <div class="hero-feat-item">
-                <div class="feat-icon-bubble">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="10"/>
-                    <polyline points="12 6 12 12 16 14"/>
-                  </svg>
-                </div>
-                <div class="feat-label">
-                  <span class="label-top">Since 1979</span>
-                  <span class="label-bottom">Trusted Heritage</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="hero-cta-row">
-              <a href="#popular-products" class="btn-hero-explore">
-                <span>Shop Natural Mattresses</span>
-                <i class="fa-solid fa-arrow-right"></i>
-              </a>
-              <a href="#hero-video" class="btn-hero-watch">
-                <span class="watch-icon-circle"><i class="fa-solid fa-play"></i></span>
-                <span>Watch Our Story</span>
-              </a>
+              <button type="button" class="hfc-nav-btn hfc-next" aria-label="Next Feature"><i
+                  class="fa-solid fa-chevron-right"></i></button>
             </div>
           </div>
         </div>
@@ -769,187 +829,181 @@
 
     </div>
 
-    <!-- Carousel Controls: Left & Right Arrows -->
-    <button class="hero-arrow-btn hero-arrow-prev" id="heroPrevBtn" aria-label="Previous Slide">
-      <i class="fa-solid fa-chevron-left"></i>
-    </button>
-    <button class="hero-arrow-btn hero-arrow-next" id="heroNextBtn" aria-label="Next Slide">
-      <i class="fa-solid fa-chevron-right"></i>
-    </button>
+  </section>
 
-    <!-- 3 Clickable Slide Indicators -->
-    <div class="hero-carousel-pagination" id="heroPagination" aria-label="Carousel pagination">
-      <button class="carousel-dot-btn active" data-index="0" aria-label="Slide 1">
-        <span class="dot-fill"></span>
-      </button>
-      <button class="carousel-dot-btn" data-index="1" aria-label="Slide 2">
-        <span class="dot-fill"></span>
-      </button>
-      <button class="carousel-dot-btn" data-index="2" aria-label="Slide 3">
-        <span class="dot-fill"></span>
-      </button>
+  <!-- ================= FLYER HIGHLIGHTS SHOWCASE ================= -->
+  <section class="flyer-highlights-section" id="flyer-highlights">
+    <div class="container">
+
+      <!-- Top Certification & Origin Bar -->
+      <div class="flyer-top-banner" data-aos="fade-down">
+        <div class="flyer-brand-badges">
+          <div class="made-in-india-pill">
+            <img src="assets/make in india.png" alt="Made in India">
+            <span>MADE IN INDIA</span>
+          </div>
+          <div class="license-pill">
+            <i class="fa-solid fa-certificate"></i>
+            <span>IN HOUSE PROCESSING, RUBBER BOARD LICENSE : M220062</span>
+          </div>
+        </div>
+        <div style="font-weight: 800; color: #1c7a01; font-size: 0.95rem; letter-spacing: 0.4px;">
+          <i class="fa-solid fa-snowflake" style="margin-right: 6px;"></i> AS COOL AS COTTON
+        </div>
+      </div>
+
+      <!-- Central Headline -->
+      <div class="flyer-headline-center" data-aos="fade-up">
+        <div class="flyer-double-side-badge">
+          <i class="fa-solid fa-layer-group"></i> HARD &amp; SOFT — DOUBLE SIDE OPTION
+        </div>
+        <h2>100% NATURAL LATEX PINCORE MATTRESS</h2>
+        <p>
+          An Innovative Product from <strong>INDOFRENCH®</strong>. The <strong>TTP Pincore</strong> design features
+          <strong>3500 air passes of 10mm @ 20 mm pitch</strong>, resulting in superior heat dissipation.
+        </p>
+      </div>
+
+      <!-- 4 Core Engineering Pillars -->
+      <div class="flyer-pillars-grid">
+        <div class="flyer-pillar-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="flyer-pillar-icon"><i class="fa-solid fa-braille"></i></div>
+          <h3>10 MM PINCORE</h3>
+          <p>Enhanced Heat Diminishing</p>
+        </div>
+        <div class="flyer-pillar-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="flyer-pillar-icon"><i class="fa-solid fa-wind"></i></div>
+          <h3>10 MM 3500 AIR PASSES</h3>
+          <p>Superior Air Circulation</p>
+        </div>
+        <div class="flyer-pillar-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="flyer-pillar-icon"><i class="fa-solid fa-leaf"></i></div>
+          <h3>THREE TIME</h3>
+          <p>Purification Process</p>
+        </div>
+        <div class="flyer-pillar-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="flyer-pillar-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3>TTP PROCESS &amp; ANTIOXIDANT</h3>
+          <p>Ensure Durability</p>
+        </div>
+      </div>
+
+      <!-- 7 Key Benefits Strip -->
+      <div class="flyer-benefits-strip">
+        <div class="flyer-benefit-box">
+          <div class="flyer-benefit-icon"><i class="fa-solid fa-lungs"></i></div>
+          <h4>Breathing Effect</h4>
+          <span>Cool &amp; Comfortable</span>
+        </div>
+        <div class="flyer-benefit-box">
+          <div class="flyer-benefit-icon"><i class="fa-solid fa-bone"></i></div>
+          <h4>Orthopedic Compliance</h4>
+          <span>Spinal Support</span>
+        </div>
+        <div class="flyer-benefit-box">
+          <div class="flyer-benefit-icon"><i class="fa-solid fa-award"></i></div>
+          <h4>10 Years Guarantee</h4>
+          <span>10 Years of Reliability</span>
+        </div>
+        <div class="flyer-benefit-box">
+          <div class="flyer-benefit-icon"><i class="fa-solid fa-bug-slash"></i></div>
+          <h4>Dust Mite Resistant</h4>
+          <span>Hygienic &amp; Healthy</span>
+        </div>
+        <div class="flyer-benefit-box">
+          <div class="flyer-benefit-icon"><i class="fa-solid fa-infinity"></i></div>
+          <h4>Long Lasting</h4>
+          <span>Durable Performance</span>
+        </div>
+        <div class="flyer-benefit-box">
+          <div class="flyer-benefit-icon"><i class="fa-solid fa-shield-virus"></i></div>
+          <h4>Anti Bacterial</h4>
+          <span>Keeps You Protected</span>
+        </div>
+        <div class="flyer-benefit-box">
+          <div class="flyer-benefit-icon"><i class="fa-solid fa-seedling"></i></div>
+          <h4>Bio Degradable</h4>
+          <span>Better for Environment</span>
+        </div>
+      </div>
+
     </div>
-
   </section>
 
   <!-- ================= VIDEO SHOWCASE SECTION ================= -->
   <section class="video-showcase-section" id="hero-video" style="padding: 60px 0 35px; background-color: #f8f9fa;">
     <div class="container" style="max-width: 1200px;">
-      <div class="video-wrapper" style="border-radius: 16px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.1);">
-        <video 
-          src="assets/vedios/57 - Indo frech_1080p.mp4" 
-          class="showcase-video" 
-          style="width: 100%; display: block; height: auto;" 
+      <div class="video-wrapper" data-aos="zoom-in"
+        style="border-radius: 16px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.1);">
+        <video src="assets/banner-video.mp4" class="showcase-video" style="width: 100%; display: block; height: auto;"
           autoplay loop muted playsinline controls preload="auto">
         </video>
       </div>
-
-      <div class="also-available-in">
-        <span class="also-available-text">Also available in</span>
-        <img src="assets/myden-removebg-preview.png" alt="Myden" class="myden-logo">
-      </div>
     </div>
   </section>
 
-
-  <!-- ================= GUARANTEE SECTION ================= -->
-  <section class="guarantee-section" id="guarantee">
-    <div class="container">
-      <div class="guarantee-banner-card">
-        <div>
-          <span class="section-tag light">Register Your Guarantee</span>
-          <h2>Ensure Peace of Mind and Hassle-Free Service for Your Purchase</h2>
-
-          <div class="guarantee-points-grid">
-            <div class="guarantee-point-item">
-              <div class="num">1</div>
-              <div>
-                <h4>Quick and Easy Process</h4>
-                <p>Complete your registration in just a few steps.</p>
-              </div>
-            </div>
-
-            <div class="guarantee-point-item">
-              <div class="num">2</div>
-              <div>
-                <h4>24/7 Customer Support</h4>
-                <p>We're here to help you anytime, day or night.</p>
-              </div>
-            </div>
-
-            <div class="guarantee-point-item">
-              <div class="num">3</div>
-              <div>
-                <h4>Exclusive Offers</h4>
-                <p>Get updates and special offers when you register.</p>
-              </div>
-            </div>
-
-            <div class="guarantee-point-item">
-              <div class="num">4</div>
-              <div>
-                <h4>Guaranteed Satisfaction</h4>
-                <p>Protect your investment with our reliable guarantee.</p>
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <button class="btn btn-green" onclick="openModal('guaranteeModal')">
-              Explore Now <i class="fa-solid fa-shield-check"></i>
-            </button>
-          </div>
-        </div>
-
-        <div class="guarantee-image-wrap">
-          <img src="assets/pincore-detail.jpg" alt="10-Year Piece-to-Piece Replacement Guarantee">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= HOSPITAL & HOTEL BEDS ================= -->
-  <section class="commercial-sections-wrapper" id="commercial-beds">
-    <div class="container">
-      
-      <!-- Hospital Beds Section -->
-      <div class="split-product-row" id="hospital-beds">
-        <div class="split-product-img">
-          <img src="assets/hospital-bed.jpg" alt="Reliable Hospital Beds by Indo French">
-        </div>
-        <div class="split-product-text">
-          <span class="section-tag">Comfort-Driven Hospital Beds</span>
-          <h2>Reliable Hospital Beds for Comfort, Care, and Peace of Mind</h2>
-          <p>
-            Indo French offers high-quality hospital beds designed for comfort, safety, and long-term care. Perfect for hospitals and home use, our beds ensure smooth functionality and reliable support for patients.
-          </p>
-          <a href="contact-us.html" class="btn btn-green">
-            Explore Now <i class="fa-solid fa-arrow-right"></i>
-          </a>
-        </div>
-      </div>
-
-      <!-- Hotel Beds Section -->
-      <div class="split-product-row reverse" id="hotel-beds">
-        <div class="split-product-img">
-          <img src="assets/hotel-suite.jpg" alt="Superior Comfort and Quality Hotel Beds by Indo French">
-        </div>
-        <div class="split-product-text">
-          <span class="section-tag">Designed for Guest Comfort</span>
-          <h2>Enhancing Every Guest Stay with Superior Comfort and Quality Hotel Beds by Indo French</h2>
-          <p>
-            Indo French hotel beds bring a touch of luxury to every guest stay. Crafted for maximum comfort, elegance, and support throughout the night. Ideal choice for hotels that value quality and exceptional guest experience.
-          </p>
-          <a href="contact-us.html" class="btn btn-green">
-            Explore Now <i class="fa-solid fa-arrow-right"></i>
-          </a>
-        </div>
-      </div>
-
-    </div>
-  </section>
 
   <!-- ================= WHY CHOOSE US ================= -->
   <section class="why-choose-section" id="why-choose-us" style="background-color: #1c407c; padding: 80px 0;">
     <div class="container">
-      <div class="why-header-box" style="text-align: center; max-width: 1000px; margin: 0 auto; margin-bottom: 40px;">
-        <span class="section-tag light" style="display: block; color: #4ADE80; font-size: 1.2rem; font-weight: 700; margin-bottom: 12px;">Why Choose us ?</span>
-        <h2 style="font-size: clamp(1.6rem, 4.2vw, 2.8rem); font-weight: 800; margin-bottom: 24px; color: #ffffff;">Buy Comfortable Mattress at Indofrench</h2>
+      <div class="why-header-box" data-aos="fade-up"
+        style="text-align: center; max-width: 1000px; margin: 0 auto; margin-bottom: 40px;">
+        <span class="section-tag light"
+          style="display: block; color: #4ADE80; font-size: 1.2rem; font-weight: 700; margin-bottom: 12px;">Why Choose
+          us ?</span>
+        <h2 style="font-size: clamp(1.6rem, 4.2vw, 2.8rem); font-weight: 800; margin-bottom: 24px; color: #ffffff;">Buy
+          Comfortable Mattress at Indofrench</h2>
         <p style="color: rgba(255, 255, 255, 0.9); font-size: 1.05rem; line-height: 1.7;">
-          A good night’s sleep is key to overall wellbeing. As per the studies, an average adult needs around 7-8 hours of peaceful sleep to be healthy. Getting good sleep can work wonders for your mental and physical health. It boosts your productivity and improves your immunity. Instrumental to good sleep is a good mattress, and that is why it is important to invest in the right mattress. When it comes to mattresses, there are different types of mattresses that Indofrench offers. Crafted with research-backed solutions and cutting-edge technology. At Indofrench, you can buy a bed mattress of your choice.
+          A good night’s sleep is key to overall wellbeing. As per the studies, an average adult needs around 7-8 hours
+          of peaceful sleep to be healthy. Getting good sleep can work wonders for your mental and physical health. It
+          boosts your productivity and improves your immunity. Instrumental to good sleep is a good mattress, and that
+          is why it is important to invest in the right mattress. When it comes to mattresses, there are different types
+          of mattresses that Indofrench offers. Crafted with research-backed solutions and cutting-edge technology. At
+          Indofrench, you can buy a bed mattress of your choice.
         </p>
       </div>
 
       <div class="why-icons-grid">
         <div class="why-card">
-          <img src="assets/10.png" alt="Delivery Across India" style="width: 100px; height: 100px; object-fit: contain; margin-bottom: 20px;">
-          <h4>Delivery Across India</h4>
-          <p>Carefully packed direct doorstep delivery safely across every state and city in India.</p>
-        </div>
-        <div class="why-card">
-          <img src="assets/make in india.png" alt="Manufactured in india" style="width: 100px; height: 100px; object-fit: contain; margin-bottom: 20px;">
-          <h4>Manufactured in india</h4>
-          <p>Crafted locally in India using authentic Dunlop vulcanisation moulds and native organic rubber.</p>
-        </div>
-        <div class="why-card">
-          <img src="assets/cot measurement.png" alt="Cot Measurement Service" style="width: 100px; height: 100px; object-fit: contain; margin-bottom: 20px;">
-          <h4>Cot Measurement Service</h4>
-          <p>Professional assistance to accurately measure your bed frame or custom wooden cot.</p>
-        </div>
-        <div class="why-card">
-          <img src="assets/11.png" alt="Customizable Mattress" style="width: 100px; height: 100px; object-fit: contain; margin-bottom: 20px;">
-          <h4>Customizable Mattress</h4>
-          <p>Made to order in any custom shape, size, or thickness to perfectly fit your unique requirements.</p>
-        </div>
-        <div class="why-card">
-          <img src="assets/100_percent_natural.png" alt="100% Natural Latex" style="width: 100px; height: 100px; object-fit: contain; margin-bottom: 20px;">
+          <img src="assets/100_percent_natural.png" alt="100% Natural Latex"
+            style="width: 100px; height: 100px; object-fit: contain; margin-bottom: 20px;">
           <h4>100% Natural Latex</h4>
-          <p>Zero carcinogenic memory foam, PU or synthetic additives. Pure, healthy sleep.</p>
+          <p>In-House Processing with Rubber Board License: M220062. Three Time Purification &amp; Antioxidant for
+            durability.</p>
         </div>
         <div class="why-card">
-          <img src="assets/10 years guarantee.png" alt="10 years of Gurantee" style="width: 100px; height: 100px; object-fit: contain; margin-bottom: 20px;">
-          <h4>10 years of Guarantee</h4>
-          <p>Unmatched piece-to-piece replacement warranty for complete peace of mind.</p>
+          <img src="assets/make in india.png" alt="Made in India"
+            style="width: 100px; height: 100px; object-fit: contain; margin-bottom: 20px;">
+          <h4>Made in India</h4>
+          <p>Proudly manufactured in India with in-house processing for strict quality control and pure natural latex.
+          </p>
+        </div>
+        <div class="why-card">
+          <img src="assets/10.png" alt="10mm Pincore 3500 Air Passes"
+            style="width: 100px; height: 100px; object-fit: contain; margin-bottom: 20px;">
+          <h4>10mm Pincore • 3500 Air Passes</h4>
+          <p>TTP Pincore design with 3500 air passes of 10mm @ 20mm pitch for superior heat dissipation — As Cool As
+            Cotton.</p>
+        </div>
+        <div class="why-card">
+          <img src="assets/11.png" alt="Hard & Soft Double Side Option"
+            style="width: 100px; height: 100px; object-fit: contain; margin-bottom: 20px;">
+          <h4>Hard &amp; Soft Double Side Option</h4>
+          <p>Dual comfort versatility with Orthopedic Compliance for optimal spinal support on either side.</p>
+        </div>
+        <div class="why-card">
+          <img src="assets/cot measurement.png" alt="Hygienic & Bio Degradable"
+            style="width: 100px; height: 100px; object-fit: contain; margin-bottom: 20px;">
+          <h4>Dust Mite Resistant &amp; Anti-Bacterial</h4>
+          <p>Hygienic, healthy, and bio-degradable natural latex that keeps you protected and is better for the
+            environment.</p>
+        </div>
+        <div class="why-card">
+          <img src="assets/10 years guarantee.png" alt="10 Years Guarantee"
+            style="width: 100px; height: 100px; object-fit: contain; margin-bottom: 20px;">
+          <h4>10 Years of Guarantee*</h4>
+          <p>10 years of reliability &amp; long-lasting durable performance. *T&amp;C apply; valid on purchases from
+            Authorised Dealers.</p>
         </div>
       </div>
     </div>
@@ -959,104 +1013,95 @@
   <section class="benefits-section" id="mattress-benefits">
     <div class="container">
       <div class="benefits-grid">
-        
-        <!-- Left Column: Typography & 4 Points matching Reference Image -->
-        <div class="benefits-text">
-          <span class="good-mattress-tag">A Good Mattress</span>
-          <h2 class="good-mattress-title">Do you find yourself tired and exhausted, lying in the bed, and still being unable to sleep?</h2>
-          <p class="good-mattress-desc">
-            It is often because of your mattress. A good quality mattress is key to a good night’s sleep. The right type of mattress provides good comfort and support for your body, ensures good spine alignment, and a good blood circulation. A bad mattress in contrary often leads to a poor posture and can lead to back-aches or even soreness. Select from a wide variety of Indofrench mattresses available online.
-          </p>
 
-          <div class="good-mattress-points">
-            <div class="point-item point-blue">1. Strengthens Your Heart</div>
-            <div class="point-item point-dark">2. Regulates Your Blood Sugar</div>
-            <div class="point-item point-dark">3. Reduces Your Stress Levels</div>
-            <div class="point-item point-blue">4. Decreases Inflammation</div>
-          </div>
+        <!-- Left Column: Typography & 4 Points matching Reference Image -->
+        <div class="benefits-text" data-aos="fade-right">
+          <span class="good-mattress-tag">A Good Mattress</span>
+          <h2 class="good-mattress-title">Do you find yourself tired and exhausted, lying in the bed, and still being
+            unable to sleep?</h2>
+          <p class="good-mattress-desc">
+            It is often because of your mattress. A good quality mattress is key to a good night’s sleep. The right type
+            of mattress provides good comfort and support for your body, ensures good spine alignment, and a good blood
+            circulation. A bad mattress in contrary often leads to a poor posture and can lead to back-aches or even
+            soreness. Select from a wide variety of Indofrench mattresses available online.
+          </p>
 
           <div>
             <a href="contact-us.html" class="btn-enquire-pill">Enquire now</a>
           </div>
         </div>
-
-        <!-- Right Column: 3-Image Overlapping Gallery Matching Reference Layout -->
-        <div class="good-mattress-gallery">
-          <div class="img-card card-tall">
-            <img src="assets/good-bed-hd.jpg" alt="Indofrench luxury bedroom with natural latex mattress">
-          </div>
-          <div class="img-card card-top">
-            <img src="assets/good-sleep-top.jpg" alt="Woman sleeping peacefully on natural latex pillow">
-          </div>
-          <div class="img-card card-bottom">
-            <img src="assets/good-sleep-bottom.jpg" alt="Comfortable sleep posture on Indofrench orthopedic mattress">
+        <!-- Right Column: Single Showcase Image -->
+        <div class="good-mattress-gallery" data-aos="fade-left" data-aos-delay="100">
+          <div class="img-card card-single">
+            <img src="assets/about.png" alt="Woman sleeping peacefully on Indofrench natural latex mattress and pillow">
           </div>
         </div>
 
       </div>
     </div>
   </section>
-
-
-
   <!-- ================= POPULAR PRODUCTS SECTION ================= -->
   <section class="popular-products-section" id="popular-products">
     <div class="container">
-      <div class="popular-header">
-        <span class="section-tag light">Popular Products</span>
-        <h2>Elevate Your Space With Elegance</h2>
+      <div class="popular-header" data-aos="fade-up">
+        <span class="section-tag light">Our Range of Home Comfort Products</span>
+        <h2>Mattress, Pillows, Cushions &amp; Topper</h2>
       </div>
-
       <div class="arch-cards-row">
         <!-- 1: Mattress -->
-        <div class="arch-product-card">
+        <div class="arch-product-card" data-aos="slide-up" data-aos-delay="0">
           <div class="arch-img-wrap">
-            <img src="assets/hero-mattress.jpg" alt="Indofrench Natural Latex Mattress">
+            <img src="assets/our-products/matress.jpg" alt="Indofrench 100% Natural Latex Pincore Mattress">
           </div>
           <div class="arch-product-body">
-            <h3>Latex Mattress</h3>
-            <p>
-              Experience the ultimate in sleep luxury with our Latex Mattress.
-            </p>
+            <h3>Mattress</h3>
             <div>
               <a href="mattresses.html" class="btn btn-green btn-sm">
-                Shop Now <i class="fa-solid fa-arrow-right"></i>
+                View <i class="fa-solid fa-arrow-right"></i>
               </a>
             </div>
           </div>
         </div>
-
-        <!-- 2: Pillow -->
-        <div class="arch-product-card">
+        <!-- 2: Pillows -->
+        <div class="arch-product-card" data-aos="slide-up" data-aos-delay="100">
           <div class="arch-img-wrap">
-            <img src="assets/pillow-showcase.jpg" alt="Indofrench Natural Latex Pillow">
+            <img src="assets/our-products/pillow.jpeg" alt="Indofrench Natural Latex Pillows">
           </div>
           <div class="arch-product-body">
-            <h3>Pillow</h3>
-            <p>
-              "Sleep on the Clouds" - Embrace Comfort with our Latex Pillow
-            </p>
+            <h3>Pillows</h3>
             <div>
               <a href="pillows.html" class="btn btn-green btn-sm">
-                Shop Now <i class="fa-solid fa-arrow-right"></i>
+                View <i class="fa-solid fa-arrow-right"></i>
               </a>
             </div>
           </div>
         </div>
 
         <!-- 3: Cushions -->
-        <div class="arch-product-card">
+        <div class="arch-product-card" data-aos="slide-up" data-aos-delay="200">
           <div class="arch-img-wrap">
-            <img src="assets/cushion-showcase.jpg" alt="Indofrench Natural Latex Cushions">
+            <img src="assets/our-products/cushion.jpg" alt="Indofrench 100% Natural Latex Cushions">
           </div>
           <div class="arch-product-body">
             <h3>Cushions</h3>
-            <p>
-              Float on comfort with our latex cushion - Where Support Meets luxury
-            </p>
             <div>
               <a href="cushions.html" class="btn btn-green btn-sm">
-                Shop Now <i class="fa-solid fa-arrow-right"></i>
+                View <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4: Topper -->
+        <div class="arch-product-card" data-aos="slide-up" data-aos-delay="300">
+          <div class="arch-img-wrap">
+            <img src="assets/our-products/topper.jpg" alt="Indofrench 100% Natural Latex Mattress Topper">
+          </div>
+          <div class="arch-product-body">
+            <h3>Topper</h3>
+            <div>
+              <a href="mattress-topper.html" class="btn btn-green btn-sm">
+                View <i class="fa-solid fa-arrow-right"></i>
               </a>
             </div>
           </div>
@@ -1069,8 +1114,9 @@
   <section class="testimonials-section" id="testimonials">
     <div class="container">
       <div class="testimonials-grid">
-        <div class="testimonial-left-image">
-          <img src="assets/happy-customer.jpg" alt="Happy client resting on Indo French mattress">
+        <div class="testimonial-left-image" data-aos="fade-right">
+          <img src="assets/about.png"
+            alt="Happy client sleeping peacefully on Indofrench natural latex mattress and pillow">
           <div class="testimonial-client-badge">
             <div>
               <h4>5 Lakh +</h4>
@@ -1084,59 +1130,142 @@
           </div>
         </div>
 
-        <div class="testimonial-right-content">
+        <div class="testimonial-right-content" data-aos="fade-left" data-aos-delay="100">
           <span class="section-tag">TESTIMONIAL</span>
           <h2>What They Say About Our Works ?</h2>
 
-          <div class="testimonial-cards-stack">
-            <!-- Testimonial 1 -->
-            <div class="t-card-item">
-              <p>
-                “People will not go for another brand once use this latex mattress it is guaranteed for more than 20 years also mattress position remains same forever it is not like ordinary spring mattress”
-              </p>
-              <div class="t-card-author">— Anthoni Muthu G.</div>
+          <div class="testimonial-slider-wrap" id="testimonialSlider">
+            <div class="testimonial-slider-viewport">
+              <div class="testimonial-slider-track" id="testimonialSliderTrack">
+                <!-- Slide 1 -->
+                <div class="t-slide">
+                  <div class="t-card-item">
+                    <div class="t-stars" aria-label="5 out of 5 stars">
+                      <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                        class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p>
+                      “People will not go for another brand once use this latex mattress it is guaranteed for more than
+                      20
+                      years also mattress position remains same forever it is not like ordinary spring mattress”
+                    </p>
+                    <div class="t-card-footer">
+                      <div class="t-card-author">— Anthoni Muthu G.</div>
+                      <span class="t-verified"><i class="fa-solid fa-circle-check"></i> Verified Customer</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="t-slide">
+                  <div class="t-card-item">
+                    <div class="t-stars" aria-label="5 out of 5 stars">
+                      <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                        class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p>
+                      “Best 100% natural latex mattress i've ever used. Great quality, comfort, etc. Would recommend
+                      everyone
+                      for those who looking for the best natural latex mattress.”
+                    </p>
+                    <div class="t-card-footer">
+                      <div class="t-card-author">— Suresh Bharath . B</div>
+                      <span class="t-verified"><i class="fa-solid fa-circle-check"></i> Verified Customer</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="t-slide">
+                  <div class="t-card-item">
+                    <div class="t-stars" aria-label="5 out of 5 stars">
+                      <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                        class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p>
+                      “Above 15yrs gives life... ... (INDOFRENCH) Pincore Mattresses..... 10years piece to piece
+                      Replacement
+                      Guarantee. Only one product in India”
+                    </p>
+                    <div class="t-card-footer">
+                      <div class="t-card-author">— Siva Shankari . B</div>
+                      <span class="t-verified"><i class="fa-solid fa-circle-check"></i> Verified Customer</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Slide 4 -->
+                <div class="t-slide">
+                  <div class="t-card-item">
+                    <div class="t-stars" aria-label="5 out of 5 stars">
+                      <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                        class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p>
+                      “I am very pleased with my purchase of a custom size latex mattress. It is soft and comfortable
+                      and overall has fulfilled my expectations. The quick service and great price compared to other
+                      vendors was much appreciated.”
+                    </p>
+                    <div class="t-card-footer">
+                      <div class="t-card-author">— Girish Kadam</div>
+                      <span class="t-verified"><i class="fa-solid fa-circle-check"></i> Verified Customer</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Slide 5 -->
+                <div class="t-slide">
+                  <div class="t-card-item">
+                    <div class="t-stars" aria-label="5 out of 5 stars">
+                      <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                        class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p>
+                      “I purchased Natural Latex Orthopedic 5inch, it very comfort for deep sleeping, excellent quality
+                      and reasonable price, I suggested it very good product.”
+                    </p>
+                    <div class="t-card-footer">
+                      <div class="t-card-author">— Rebaka Srinu</div>
+                      <span class="t-verified"><i class="fa-solid fa-circle-check"></i> Verified Customer</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Slide 6 -->
+                <div class="t-slide">
+                  <div class="t-card-item">
+                    <div class="t-stars" aria-label="5 out of 5 stars">
+                      <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                        class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p>
+                      “Was using a rubberized coir mattress and by changing to a Natural Rubber Latex mattress, it has
+                      made a world of a difference. The mattress is so comfortable and it has really improved my sleep
+                      quality.”
+                    </p>
+                    <div class="t-card-footer">
+                      <div class="t-card-author">— Benjamin Alexander</div>
+                      <span class="t-verified"><i class="fa-solid fa-circle-check"></i> Verified Customer</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <!-- Testimonial 2 -->
-            <div class="t-card-item">
-              <p>
-                “Best 100% natural latex mattress i've ever used. Great quality, comfort, etc. Would recommend everyone for those who looking for the best natural latex mattress.”
-              </p>
-              <div class="t-card-author">— Suresh Bharath . B</div>
-            </div>
-
-            <!-- Testimonial 3 -->
-            <div class="t-card-item">
-              <p>
-                “Above 15yrs gives life... ... (INDOFRENCH) Pincore Mattresses..... 10years piece to piece Replacement Guarantee. Only one product in India”
-              </p>
-              <div class="t-card-author">— Siva Shankari . B</div>
+            <div class="testimonial-slider-controls">
+              <div class="t-slider-arrows">
+                <button type="button" class="t-slider-btn" id="tSliderPrev" aria-label="Previous review">
+                  <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <button type="button" class="t-slider-btn" id="tSliderNext" aria-label="Next review">
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+              <div class="t-slider-dots" id="tSliderDots" aria-label="Review slide indicators"></div>
+              <a href="testimonials.html" class="t-all-reviews-link">All Reviews <i
+                  class="fa-solid fa-arrow-right"></i></a>
             </div>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= BLOG SECTION ================= -->
-  <section class="blog-section" id="blogs">
-    <div class="container">
-      <div class="blog-featured-card">
-        <div class="blog-featured-body">
-          <span class="section-tag light">Blogs</span>
-          <h2>Have you ever wondered why latex mattresses give off an unusual odor?</h2>
-          <p>
-            If you’ve recently purchased a latex mattress, you might notice a faint odor upon receiving it. This scent will fade over time as the mattress is used, but if you're moving into a new home or are sensitive to smells, you might want to address it right away. Fortunately, there are a few simple ways to eliminate that new mattress odor.
-          </p>
-          <div>
-            <button class="btn btn-green btn-sm" onclick="showOdorTips()">
-              Learn More <i class="fa-solid fa-arrow-right"></i>
-            </button>
-          </div>
-        </div>
-
-        <div class="blog-featured-img">
-          <img src="assets/pincore-detail.jpg" alt="Latex Mattress Care and Fresh Air Circulation">
         </div>
       </div>
     </div>
@@ -1145,15 +1274,17 @@
   <!-- ================= LOCATE US SECTION ================= -->
   <section class="locate-section" id="locate-us">
     <div class="container">
-      <div class="locate-grid">
-        <!-- Main Green Card -->
-        <div class="locate-main-card">
-          <span class="locate-tag">LOCATE US</span>
-          <h2 class="locate-title">Find our Store<br>near your Home</h2>
-          <p class="locate-desc">Finding a store near you is the first<br>step towards a rejuvenating<br>night's sleep.</p>
-          <a href="contact-us.html" class="btn btn-locate">Locate a Store <i class="fa-solid fa-location-arrow" style="margin-left: 8px;"></i></a>
-        </div>
-        
+
+      <!-- Section Title (top, centered) -->
+      <div class="locate-top-header" data-aos="fade-up">
+        <span class="locate-tag-top">LOCATE US</span>
+        <h2 class="locate-title-top">Find our Store near your Home</h2>
+        <p class="locate-desc-top">Finding a store near you is the first step towards a rejuvenating night's sleep.</p>
+        <a href="contact-us.html" class="btn btn-locate-top">Locate a Store <i class="fa-solid fa-location-arrow"
+            style="margin-left: 8px;"></i></a>
+      </div>
+
+      <div class="locate-grid-cities">
         <!-- City Cards -->
         <div class="locate-city-card">
           <img src="assets/city-chennai.png" alt="Chennai">
@@ -1197,7 +1328,14 @@
             <span class="store-count">8 Stores</span>
           </div>
         </div>
-      </div>
+        <div class="locate-city-card">
+          <img src="assets/city-lucknow.jpg" alt="Lucknow">
+          <div class="city-info">
+            <h3 class="city-name">Lucknow</h3>
+            <span class="store-count">4 Stores</span>
+          </div>
+        </div>
+      </div><!-- /.locate-grid-cities -->
     </div>
   </section>
 
@@ -1206,7 +1344,7 @@
   <section class="process-contact-section" id="contact">
     <div class="container">
       <div class="process-contact-grid">
-        
+
         <!-- Work Process Column -->
         <div class="process-col">
           <span class="section-tag light">Work Process</span>
@@ -1243,68 +1381,54 @@
         </div>
 
         <!-- Contact / Enquiry Form Column -->
-        <div class="enquiry-form-card">
+        <div class="enquiry-form-card" data-aos="fade-left" data-aos-delay="100">
           <span class="section-tag light">Get In Touch</span>
           <h2>Enquire for Custom Mattresses</h2>
 
-          <form id="contactEnquiryForm" novalidate>
+          <form id="whatsappEnquiryForm" novalidate>
             <div class="form-row">
               <div class="form-group">
-                <label class="form-label" for="firstName">First Name *</label>
-                <input type="text" class="form-input" id="firstName" placeholder="First Name" required>
-                <span class="field-error-msg" id="firstNameError"></span>
+                <label class="form-label" for="fullName">Name *</label>
+                <input type="text" class="form-input" id="fullName" placeholder="Your Name" required>
+                <span class="field-error-msg" id="fullNameError"></span>
               </div>
-              <div class="form-group">
-                <label class="form-label" for="lastName">Last Name *</label>
-                <input type="text" class="form-input" id="lastName" placeholder="Last Name" required>
-                <span class="field-error-msg" id="lastNameError"></span>
-              </div>
-            </div>
-
-            <div class="form-row">
               <div class="form-group">
                 <label class="form-label" for="mobile">Mobile *</label>
-                <div class="mobile-input-group" id="mobileInputGroup">
-                  <span class="mobile-prefix">+91</span>
-                  <input type="tel" class="form-input mobile-input" id="mobile" placeholder="Mobile Number" maxlength="10" inputmode="numeric" pattern="[0-9]*" required>
-                </div>
+                <input type="tel" class="form-input" id="mobile" placeholder="Mobile Number" maxlength="10"
+                  inputmode="numeric" pattern="[0-9]*" required>
                 <span class="field-error-msg" id="mobileError"></span>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="email">Email *</label>
-                <input type="email" class="form-input" id="email" placeholder="Email Address" required>
-                <span class="field-error-msg" id="emailError"></span>
               </div>
             </div>
 
             <div class="form-row">
-              <div class="form-group">
-                <label class="form-label" for="city">City *</label>
-                <input type="text" class="form-input" id="city" placeholder="Your City" required>
-                <span class="field-error-msg" id="cityError"></span>
-              </div>
               <div class="form-group">
                 <label class="form-label" for="state">State *</label>
                 <input type="text" class="form-input" id="state" placeholder="Your State" required>
                 <span class="field-error-msg" id="stateError"></span>
               </div>
+              <div class="form-group">
+                <label class="form-label" for="productSelect">Choose Product *</label>
+                <select class="form-select" id="productSelect" required>
+                  <option value="" disabled selected style="color: #22c55e;">Choose one</option>
+                  <option value="Mattress">Mattress</option>
+                  <option value="Pillows">Pillows</option>
+                  <option value="Cushions">Cushions</option>
+                  <option value="Mattress Topper">Mattress Topper</option>
+                </select>
+                <span class="field-error-msg" id="productSelectError"></span>
+              </div>
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="productSelect">Choose Product *</label>
-              <select class="form-select" id="productSelect" required>
-                <option value="" disabled selected style="color: #22c55e;">Choose one</option>
-                <option value="Mattress">Mattress</option>
-                <option value="Pillows">Pillows</option>
-                <option value="Cushions">Cushions</option>
-                <option value="Mattress Topper">Mattress Topper</option>
-              </select>
-              <span class="field-error-msg" id="productSelectError"></span>
+              <label class="form-label" for="enquiryMessage">Message</label>
+              <textarea class="form-textarea" id="enquiryMessage" rows="3"
+                placeholder="Write your message or custom mattress requirement..."></textarea>
+              <span class="field-error-msg" id="enquiryMessageError"></span>
             </div>
 
             <div style="margin-top: 24px;">
               <button type="submit" class="btn btn-green" style="width: 100%;">
-                Submit <i class="fa-solid fa-paper-plane"></i>
+                Submit on WhatsApp <i class="fa-brands fa-whatsapp"></i>
               </button>
             </div>
           </form>
@@ -1317,87 +1441,93 @@
   <!-- ================= FAQ SECTION ================= -->
   <section class="faq-section" id="faq">
     <div class="container">
-      <div class="faq-grid">
-        <div class="faq-image-side">
-          <img src="assets/faq-interior.jpg" alt="Indofrench comfort living and interior">
-        </div>
-
-        <div>
+      <div class="faq-centered-wrap">
+        <div class="faq-centered-header" data-aos="fade-up">
           <span class="section-tag">FREQUENTLY ASKED QUESTIONS</span>
           <h2 class="section-title">The Most Question We Get So Far</h2>
+        </div>
 
-          <div class="faq-accordion-group">
-            <!-- FAQ 1 -->
-            <div class="faq-accordion-item active">
-              <button class="faq-header-trigger">
-                <span>The density varies according to the size and thickness. However we have soft, medium, hard and extra hard.</span>
-                <i class="fa-solid fa-chevron-down"></i>
-              </button>
-              <div class="faq-body-content">
-                <p>
-                  Yes, density varies according to the size and thickness. We provide customized comfort categories: Soft (65D) for gentle cushioning, Medium (75D) for balanced back comfort, Hard (85D) for optimal spinal alignment, and Extra Hard (95D) for orthopedic needs.
-                </p>
-              </div>
-            </div>
-
-            <!-- FAQ 2 -->
-            <div class="faq-accordion-item">
-              <button class="faq-header-trigger">
-                <span>Yes, it is 100% natural latex</span>
-                <i class="fa-solid fa-chevron-down"></i>
-              </button>
-              <div class="faq-body-content">
-                <p>
-                  Every Indofrench mattress and pillow is made using 100% pure organic natural latex harvested from rubber tree plantations. We use zero carcinogenic memory foams, bonded polyurethane, or synthetic chemical additives.
-                </p>
-              </div>
-            </div>
-
-            <!-- FAQ 3 -->
-            <div class="faq-accordion-item">
-              <button class="faq-header-trigger">
-                <span>We buy latex in India only.</span>
-                <i class="fa-solid fa-chevron-down"></i>
-              </button>
-              <div class="faq-body-content">
-                <p>
-                  We source our natural rubber sap exclusively from sustainable plantations in South India (Kerala & Tamil Nadu). This ensures pure freshness, authentic Indian craftsmanship, and direct ethical sourcing.
-                </p>
-              </div>
-            </div>
-
-            <!-- FAQ 4 -->
-            <div class="faq-accordion-item">
-              <button class="faq-header-trigger">
-                <span>The discount differs from dealer to dealer. Transportation is seperate as it is a third party</span>
-                <i class="fa-solid fa-chevron-down"></i>
-              </button>
-              <div class="faq-body-content">
-                <p>
-                  Retail pricing and dealer discounts vary across regional partner showrooms. Safe, insured doorstep transport is organized via specialized third-party carriers to reach your home safely.
-                </p>
-              </div>
-            </div>
-
-            <!-- FAQ 5 -->
-            <div class="faq-accordion-item">
-              <button class="faq-header-trigger">
-                <span>It is manufacturing process for natural latex foam.</span>
-                <i class="fa-solid fa-chevron-down"></i>
-              </button>
-              <div class="faq-body-content">
-                <p>
-                  The DUNLOP process is our signature method where whipped natural latex sap is poured into a pin-mould and steam-baked in a vulcanisation oven to create uniform air bubbles and over 3,000 pincore ventilation channels.
-                </p>
-              </div>
+        <div class="faq-accordion-group">
+          <!-- FAQ 1 -->
+          <div class="faq-accordion-item active">
+            <button class="faq-header-trigger">
+              <span>The density varies according to the size and thickness. However we have soft, medium, hard and
+                extra hard.</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-body-content">
+              <p>
+                Yes, density varies according to the size and thickness. We provide customized comfort categories:
+                Soft (65D) for gentle cushioning, Medium (75D) for balanced back comfort, Hard (85D) for optimal
+                spinal alignment, and Extra Hard (95D) for orthopedic needs.
+              </p>
             </div>
           </div>
 
-          <div style="margin-top: 28px;">
-            <a href="contact-us.html" class="btn btn-green">
-              Enquire Now <i class="fa-solid fa-arrow-right"></i>
-            </a>
+          <!-- FAQ 2 -->
+          <div class="faq-accordion-item">
+            <button class="faq-header-trigger">
+              <span>Yes, it is 100% natural latex</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-body-content">
+              <p>
+                Every Indofrench mattress and pillow is made using 100% pure organic natural latex harvested from
+                rubber tree plantations. We use zero carcinogenic memory foams, bonded polyurethane, or synthetic
+                chemical additives.
+              </p>
+            </div>
           </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-accordion-item">
+            <button class="faq-header-trigger">
+              <span>We buy latex in India only.</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-body-content">
+              <p>
+                We source our natural rubber sap exclusively from sustainable plantations in South India (Kerala &
+                Tamil Nadu). This ensures pure freshness, authentic Indian craftsmanship, and direct ethical sourcing.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-accordion-item">
+            <button class="faq-header-trigger">
+              <span>The discount differs from dealer to dealer. Transportation is seperate as it is a third
+                party</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-body-content">
+              <p>
+                Retail pricing and dealer discounts vary across regional partner showrooms. Safe, insured doorstep
+                transport is organized via specialized third-party carriers to reach your home safely.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="faq-accordion-item">
+            <button class="faq-header-trigger">
+              <span>It is manufacturing process for natural latex foam.</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-body-content">
+              <p>
+                The TTP Pincore design features 3500 air passes of 10mm @ 20mm pitch for enhanced heat diminishing and
+                superior air circulation, combined with our Three Time Purification Process &amp; Antioxidant
+                treatment to ensure long-lasting durability.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-centered-cta" data-aos="fade-up">
+          <a href="contact-us.html" class="btn btn-green">
+            Enquire Now <i class="fa-solid fa-arrow-right"></i>
+          </a>
         </div>
       </div>
     </div>
@@ -1406,26 +1536,48 @@
 
 
   <!-- ================= FOOTER ================= -->
-    <footer class="footer">
+  <footer class="footer">
     <div class="container">
       <div class="footer-main-grid">
         <!-- Col 1: Brand Logo & Head Office Details -->
         <div class="footer-office-col">
           <div class="footer-brand-logo" style="margin-bottom: 20px;">
             <a href="index.html" aria-label="Indofrench Home">
-              <img src="assets/download_from_wix/logo/LOGO-FINAL png.png" alt="INDOFRENCH Natural Latex Mattress" style="height: 60px; width: auto; object-fit: contain; display: block;">
+              <img src="assets/new-logo.png" alt="INDOFRENCH Natural Latex Mattress"
+                style="height: 60px; width: auto; object-fit: contain; display: block;">
             </a>
           </div>
-          <p class="footer-office-company">IF Agrotech Pvt. Ltd. <span style="font-weight: 600; color: #1c7a01; font-size: 0.88rem;">(Since 1979)</span></p>
-          <p class="footer-office-address"><i class="fa-solid fa-location-dot" style="color: #1c7a01; margin-right: 6px;"></i> PIPDIC Industrial Estate, Mettupalayam, Puducherry - 605009.</p>
-          <p class="footer-contact-item"><i class="fa-solid fa-phone" style="color: #1c7a01; margin-right: 6px;"></i> Toll-Free: <a href="tel:+91636980612" style="font-weight: 700; color: #002b73; text-decoration: none;">+91 636980612</a></p>
-          <p class="footer-contact-item"><i class="fa-solid fa-envelope" style="color: #1c7a01; margin-right: 6px;"></i> Email: <a href="mailto:info@indofrench.in" style="color: #002b73; text-decoration: none;">info@indofrench.in</a></p>
-          
+          <p class="footer-office-company">IF Agrotech Pvt. Ltd. <span
+              style="font-weight: 600; color: #1c7a01; font-size: 0.88rem;">(Made in India)</span></p>
+
+          <p class="footer-office-address"><i class="fa-solid fa-location-dot"
+              style="color: #1c7a01; margin-right: 6px;"></i> PIPDIC Industrial Estate, Mettupalayam, Puducherry -
+            605009.</p>
+          <p class="footer-contact-item"><i class="fa-solid fa-phone" style="color: #1c7a01; margin-right: 6px;"></i> <a
+              href="tel:+919487474741" style="font-weight: 700; color: #002b73; text-decoration: none;">94874 74741</a>,
+            <a href="tel:+919994067816" style="font-weight: 700; color: #002b73; text-decoration: none;">99940 67816</a>
+          </p>
+          <p class="footer-contact-item"><i class="fa-solid fa-envelope" style="color: #1c7a01; margin-right: 6px;"></i>
+            <a href="mailto:support@indofrench.in"
+              style="color: #002b73; text-decoration: none;">support@indofrench.in</a> &nbsp;|&nbsp; <a
+              href="https://www.indofrench.in" style="color: #002b73; text-decoration: none;">www.indofrench.in</a>
+          </p>
+          <p style="font-size: 0.78rem; color: #64748b; margin-top: 8px; line-height: 1.4;">* T&amp;C apply. Guarantee
+            Valid only on purchases from Authorised Dealers</p>
+
           <div class="footer-social-links" style="margin-top: 14px; display: flex; gap: 10px;">
-            <a href="#" aria-label="Facebook" style="width: 36px; height: 36px; border-radius: 50%; background: #f1f5f9; display: inline-flex; align-items: center; justify-content: center; color: #002b73; text-decoration: none; transition: all 0.2s ease;"><i class="fa-brands fa-facebook-f"></i></a>
-            <a href="#" aria-label="Instagram" style="width: 36px; height: 36px; border-radius: 50%; background: #f1f5f9; display: inline-flex; align-items: center; justify-content: center; color: #002b73; text-decoration: none; transition: all 0.2s ease;"><i class="fa-brands fa-instagram"></i></a>
-            <a href="#" aria-label="LinkedIn" style="width: 36px; height: 36px; border-radius: 50%; background: #f1f5f9; display: inline-flex; align-items: center; justify-content: center; color: #002b73; text-decoration: none; transition: all 0.2s ease;"><i class="fa-brands fa-linkedin-in"></i></a>
-            <a href="#" aria-label="YouTube" style="width: 36px; height: 36px; border-radius: 50%; background: #f1f5f9; display: inline-flex; align-items: center; justify-content: center; color: #002b73; text-decoration: none; transition: all 0.2s ease;"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" aria-label="Facebook"
+              style="width: 36px; height: 36px; border-radius: 50%; background: #f1f5f9; display: inline-flex; align-items: center; justify-content: center; color: #002b73; text-decoration: none; transition: all 0.2s ease;"><i
+                class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"
+              style="width: 36px; height: 36px; border-radius: 50%; background: #f1f5f9; display: inline-flex; align-items: center; justify-content: center; color: #002b73; text-decoration: none; transition: all 0.2s ease;"><i
+                class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"
+              style="width: 36px; height: 36px; border-radius: 50%; background: #f1f5f9; display: inline-flex; align-items: center; justify-content: center; color: #002b73; text-decoration: none; transition: all 0.2s ease;"><i
+                class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" aria-label="YouTube"
+              style="width: 36px; height: 36px; border-radius: 50%; background: #f1f5f9; display: inline-flex; align-items: center; justify-content: center; color: #002b73; text-decoration: none; transition: all 0.2s ease;"><i
+                class="fa-brands fa-youtube"></i></a>
           </div>
         </div>
 
@@ -1474,8 +1626,12 @@
             <li><a href="blog.html">Blog</a></li>
           </ul>
           <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid #f1f5f9;">
-            <p style="color: #002b73; font-weight: 700; font-size: 0.92rem; margin: 0 0 4px 0; font-family: 'Outfit', sans-serif;">Working hours:</p>
-            <p style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.88rem; color: #475569; margin: 0; line-height: 1.45;">Mon to Saturday : 9:00 a.m. - 7:00 p.m.</p>
+            <p
+              style="color: #002b73; font-weight: 700; font-size: 0.92rem; margin: 0 0 4px 0; font-family: 'Outfit', sans-serif;">
+              Working hours:</p>
+            <p
+              style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.88rem; color: #475569; margin: 0; line-height: 1.45;">
+              Mon to Saturday : 9:00 a.m. - 7:00 p.m.</p>
           </div>
         </div>
       </div>
@@ -1485,7 +1641,8 @@
   <!-- ================= MODAL: GUARANTEE REGISTRATION ================= -->
   <div class="modal-overlay" id="guaranteeModal">
     <div class="modal-box">
-      <button class="modal-close-trigger" onclick="closeModal('guaranteeModal')" aria-label="Close modal">&times;</button>
+      <button class="modal-close-trigger" onclick="closeModal('guaranteeModal')"
+        aria-label="Close modal">&times;</button>
       <span class="section-tag" style="margin-bottom: 8px;">Register Your Guarantee</span>
       <h3 style="font-size: 1.45rem; color: var(--brand-navy); margin-bottom: 10px;">
         Ensure Peace of Mind and Hassle-Free Service for Your Purchase
@@ -1498,27 +1655,36 @@
         <div class="form-row">
           <div class="form-group">
             <label class="form-label" style="color: var(--slate-700);">Invoice / Bill Number *</label>
-            <input type="text" class="form-input" style="color: var(--slate-900); background: var(--slate-50); border-color: var(--slate-300);" placeholder="e.g. IF-8941" required>
+            <input type="text" class="form-input"
+              style="color: var(--slate-900); background: var(--slate-50); border-color: var(--slate-300);"
+              placeholder="e.g. IF-8941" required>
           </div>
           <div class="form-group">
             <label class="form-label" style="color: var(--slate-700);">Purchase Date *</label>
-            <input type="date" class="form-input" style="color: var(--slate-900); background: var(--slate-50); border-color: var(--slate-300);" required>
+            <input type="date" class="form-input"
+              style="color: var(--slate-900); background: var(--slate-50); border-color: var(--slate-300);" required>
           </div>
         </div>
 
         <div class="form-group">
           <label class="form-label" style="color: var(--slate-700);">Dealer / Store Name *</label>
-          <input type="text" class="form-input" style="color: var(--slate-900); background: var(--slate-50); border-color: var(--slate-300);" placeholder="e.g. Chennai Flagship or Nilkamal Partner" required>
+          <input type="text" class="form-input"
+            style="color: var(--slate-900); background: var(--slate-50); border-color: var(--slate-300);"
+            placeholder="e.g. Chennai Flagship or Nilkamal Partner" required>
         </div>
 
         <div class="form-row">
           <div class="form-group">
             <label class="form-label" style="color: var(--slate-700);">Customer Full Name *</label>
-            <input type="text" class="form-input" style="color: var(--slate-900); background: var(--slate-50); border-color: var(--slate-300);" placeholder="Your Full Name" required>
+            <input type="text" class="form-input"
+              style="color: var(--slate-900); background: var(--slate-50); border-color: var(--slate-300);"
+              placeholder="Your Full Name" required>
           </div>
           <div class="form-group">
             <label class="form-label" style="color: var(--slate-700);">Mobile Number *</label>
-            <input type="tel" class="form-input" style="color: var(--slate-900); background: var(--slate-50); border-color: var(--slate-300);" placeholder="+91 Phone" required>
+            <input type="tel" class="form-input"
+              style="color: var(--slate-900); background: var(--slate-50); border-color: var(--slate-300);"
+              placeholder="+91 Phone" required>
           </div>
         </div>
 
@@ -1530,11 +1696,14 @@
   </div>
 
   <!-- ================= FLOATING WHATSAPP BUTTON ================= -->
-  <a href="https://wa.me/919840012345?text=Hello%20Indofrench!%20I%20am%20interested%20in%20your%20100%%20Natural%20Latex%20Mattress." target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Chat with Indofrench on WhatsApp">
+  <a href="https://wa.me/919487474741?text=Hello%20Indofrench!%20I%20am%20interested%20in%20your%20100%%20Natural%20Latex%20Pincore%20Mattress."
+    target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Chat with Indofrench on WhatsApp">
     <i class="fa-brands fa-whatsapp"></i>
   </a>
 
   <!-- Script -->
+  <script src="https://unpkg.com/aos@2.3.0/dist/aos.js"></script>
   <script src="js/main.js?v=20260918_12"></script>
 </body>
+
 </html>

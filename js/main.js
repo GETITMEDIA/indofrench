@@ -640,6 +640,83 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // 8b. Homepage WhatsApp Enquiry Form (#whatsappEnquiryForm)
+  const waEnquiryForm = document.getElementById('whatsappEnquiryForm');
+  if (waEnquiryForm) {
+    const wName = document.getElementById('fullName');
+    const wMob = document.getElementById('mobile');
+    const wState = document.getElementById('state');
+    const wProd = document.getElementById('productSelect');
+    const wMsg = document.getElementById('enquiryMessage');
+
+    if (wName) {
+      wName.addEventListener('blur', () => validateNameOnly('fullName', 'fullNameError', 'Name', true));
+      wName.addEventListener('input', () => {
+        if (wName.classList.contains('is-invalid')) validateNameOnly('fullName', 'fullNameError', 'Name', true);
+      });
+    }
+    if (wMob) {
+      wMob.addEventListener('blur', () => validateMobileField('mobile', 'mobileError', null));
+      wMob.addEventListener('input', () => {
+        if (wMob.classList.contains('is-invalid') || wMob.value.length === 10) {
+          validateMobileField('mobile', 'mobileError', null);
+        }
+      });
+    }
+    if (wState) {
+      wState.addEventListener('blur', () => validateFieldText('state', 'stateError', 'State', 2));
+      wState.addEventListener('input', () => {
+        if (wState.classList.contains('is-invalid')) validateFieldText('state', 'stateError', 'State', 2);
+      });
+    }
+    if (wProd) {
+      wProd.addEventListener('change', () => validateSelectField('productSelect', 'productSelectError', 'a product'));
+    }
+
+    waEnquiryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const v1 = validateNameOnly('fullName', 'fullNameError', 'Name', true);
+      const v2 = validateMobileField('mobile', 'mobileError', null);
+      const v3 = validateFieldText('state', 'stateError', 'State', 2);
+      const v4 = validateSelectField('productSelect', 'productSelectError', 'a product');
+
+      if (v1 && v2 && v3 && v4) {
+        const nameVal = wName.value.trim();
+        const mobVal = wMob.value.trim();
+        const stateVal = wState.value.trim();
+        const prodVal = wProd.value;
+        const msgVal = wMsg ? wMsg.value.trim() : '';
+
+        const lines = [
+          'Hello Indofrench! I would like to enquire:',
+          '',
+          `*Name:* ${nameVal}`,
+          `*Mobile:* +91 ${mobVal}`,
+          `*State:* ${stateVal}`,
+          `*Product:* ${prodVal}`
+        ];
+        if (msgVal) {
+          lines.push(`*Message:* ${msgVal}`);
+        }
+
+        const waUrl = `https://wa.me/919487474741?text=${encodeURIComponent(lines.join('\n'))}`;
+        const popup = window.open(waUrl, '_blank', 'noopener,noreferrer');
+        if (!popup) {
+          window.location.href = waUrl;
+        }
+
+        waEnquiryForm.reset();
+        waEnquiryForm.querySelectorAll('.is-valid').forEach(el => el.classList.remove('is-valid'));
+      } else {
+        const invalidEl = waEnquiryForm.querySelector('.is-invalid');
+        if (invalidEl) {
+          invalidEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          invalidEl.focus();
+        }
+      }
+    });
+  }
+
   const contactForm = document.getElementById('contactForm');
   if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
@@ -682,87 +759,169 @@ document.addEventListener('DOMContentLoaded', () => {
   const heroCarousel = document.getElementById('heroCarousel');
   if (heroCarousel) {
     const slides = heroCarousel.querySelectorAll('.hero-slide');
-    const dots = document.querySelectorAll('.carousel-dot-btn');
-    const prevBtn = document.getElementById('heroPrevBtn');
-    const nextBtn = document.getElementById('heroNextBtn');
-    let currentSlide = 0;
-    let autoPlayTimer = null;
+    if (slides.length > 1) {
+      const dots = document.querySelectorAll('.carousel-dot-btn');
+      const prevBtn = document.getElementById('heroPrevBtn');
+      const nextBtn = document.getElementById('heroNextBtn');
+      let currentSlide = 0;
+      let autoPlayTimer = null;
 
-    function goToSlide(index) {
-      if (index < 0) index = slides.length - 1;
-      if (index >= slides.length) index = 0;
-      currentSlide = index;
+      function goToSlide(index) {
+        if (index < 0) index = slides.length - 1;
+        if (index >= slides.length) index = 0;
+        currentSlide = index;
 
-      slides.forEach((slide, i) => {
-        slide.classList.toggle('active', i === currentSlide);
-      });
+        slides.forEach((slide, i) => {
+          slide.classList.toggle('active', i === currentSlide);
+        });
+
+        dots.forEach((dot, i) => {
+          dot.classList.toggle('active', i === currentSlide);
+        });
+      }
+
+      function startAutoPlay() {
+        stopAutoPlay();
+        autoPlayTimer = setInterval(() => {
+          goToSlide(currentSlide + 1);
+        }, 4000);
+      }
+
+      function stopAutoPlay() {
+        if (autoPlayTimer) {
+          clearInterval(autoPlayTimer);
+          autoPlayTimer = null;
+        }
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          goToSlide(currentSlide - 1);
+          startAutoPlay();
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          goToSlide(currentSlide + 1);
+          startAutoPlay();
+        });
+      }
 
       dots.forEach((dot, i) => {
-        dot.classList.toggle('active', i === currentSlide);
+        dot.addEventListener('click', () => {
+          goToSlide(i);
+          startAutoPlay();
+        });
       });
+
+      heroCarousel.addEventListener('mouseenter', stopAutoPlay);
+      heroCarousel.addEventListener('mouseleave', startAutoPlay);
+
+      // Mobile touch swipe support
+      let touchStartX = 0;
+      heroCarousel.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        stopAutoPlay();
+      }, { passive: true });
+
+      heroCarousel.addEventListener('touchend', (e) => {
+        const touchEndX = e.changedTouches[0].screenX;
+        const diff = touchStartX - touchEndX;
+        if (Math.abs(diff) > 40) {
+          if (diff > 0) {
+            goToSlide(currentSlide + 1);
+          } else {
+            goToSlide(currentSlide - 1);
+          }
+        }
+        startAutoPlay();
+      }, { passive: true });
+
+      // Start auto rotation
+      startAutoPlay();
+    }
+  }
+
+  // 12. Right-Side Hero Feature Card Sliders
+  document.querySelectorAll('.hero-feature-slider').forEach((slider) => {
+    const cards = slider.querySelectorAll('.hero-feature-card');
+    const dots = slider.querySelectorAll('.hfc-dot');
+    const prevBtn = slider.querySelector('.hfc-prev');
+    const nextBtn = slider.querySelector('.hfc-next');
+    if (!cards.length) return;
+
+    let currentCard = 0;
+    let cardTimer = null;
+
+    function goToCard(index) {
+      if (index < 0) index = cards.length - 1;
+      if (index >= cards.length) index = 0;
+      currentCard = index;
+
+      cards.forEach((card, i) => card.classList.toggle('active', i === currentCard));
+      dots.forEach((dot, i) => dot.classList.toggle('active', i === currentCard));
     }
 
-    function startAutoPlay() {
-      stopAutoPlay();
-      autoPlayTimer = setInterval(() => {
-        goToSlide(currentSlide + 1);
-      }, 4000);
+    function startCardAuto() {
+      stopCardAuto();
+      cardTimer = setInterval(() => {
+        goToCard(currentCard + 1);
+      }, 4500);
     }
 
-    function stopAutoPlay() {
-      if (autoPlayTimer) {
-        clearInterval(autoPlayTimer);
-        autoPlayTimer = null;
+    function stopCardAuto() {
+      if (cardTimer) {
+        clearInterval(cardTimer);
+        cardTimer = null;
       }
     }
 
     if (prevBtn) {
-      prevBtn.addEventListener('click', () => {
-        goToSlide(currentSlide - 1);
-        startAutoPlay();
+      prevBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        goToCard(currentCard - 1);
+        startCardAuto();
       });
     }
 
     if (nextBtn) {
-      nextBtn.addEventListener('click', () => {
-        goToSlide(currentSlide + 1);
-        startAutoPlay();
+      nextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        goToCard(currentCard + 1);
+        startCardAuto();
       });
     }
 
     dots.forEach((dot, i) => {
-      dot.addEventListener('click', () => {
-        goToSlide(i);
-        startAutoPlay();
+      dot.addEventListener('click', (e) => {
+        e.stopPropagation();
+        goToCard(i);
+        startCardAuto();
       });
     });
 
-    heroCarousel.addEventListener('mouseenter', stopAutoPlay);
-    heroCarousel.addEventListener('mouseleave', startAutoPlay);
+    slider.addEventListener('mouseenter', stopCardAuto);
+    slider.addEventListener('mouseleave', startCardAuto);
 
-    // Mobile touch swipe support
-    let touchStartX = 0;
-    heroCarousel.addEventListener('touchstart', (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-      stopAutoPlay();
+    let cardTouchX = 0;
+    slider.addEventListener('touchstart', (e) => {
+      e.stopPropagation();
+      cardTouchX = e.changedTouches[0].screenX;
+      stopCardAuto();
     }, { passive: true });
 
-    heroCarousel.addEventListener('touchend', (e) => {
-      const touchEndX = e.changedTouches[0].screenX;
-      const diff = touchStartX - touchEndX;
-      if (Math.abs(diff) > 40) {
-        if (diff > 0) {
-          goToSlide(currentSlide + 1);
-        } else {
-          goToSlide(currentSlide - 1);
-        }
+    slider.addEventListener('touchend', (e) => {
+      e.stopPropagation();
+      const diff = cardTouchX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) > 30) {
+        goToCard(diff > 0 ? currentCard + 1 : currentCard - 1);
       }
-      startAutoPlay();
+      startCardAuto();
     }, { passive: true });
 
-    // Start auto rotation
-    startAutoPlay();
-  }
+    startCardAuto();
+  });
 
   // 12. Gallery Lightbox Modal Viewer Engine
   const galleryItems = document.querySelectorAll('.gallery-item');
@@ -854,5 +1013,263 @@ document.addEventListener('DOMContentLoaded', () => {
       if (e.key === 'ArrowLeft') prevImage();
       if (e.key === 'ArrowRight') nextImage();
     });
+  }
+
+  // 13. Site-Wide AOS (Animate On Scroll) Annotation + AOS 2.3.0 Init
+  function applySiteAOSAttributes() {
+    const setIfMissing = (el, anim, delay = 0) => {
+      if (!el || el.hasAttribute('data-aos')) return;
+      // Never hide modals, sticky/fixed bars, or hero slides
+      if (el.closest('.modal-overlay, .header, .topbar-ticker, .whatsapp-float, .hero-slider')) return;
+      el.setAttribute('data-aos', anim);
+      if (delay > 0) {
+        // AOS 2.3.0 CSS supports delays in 50ms increments
+        const snapped = Math.round(delay / 50) * 50;
+        if (snapped > 0) el.setAttribute('data-aos-delay', String(snapped));
+      }
+    };
+
+    // Hero / Banner text blocks across inner pages
+    const heroSelectors = [
+      '.about-hero .container > *',
+      '.adv-hero-banner .container > *',
+      '.contact-hero-banner .container > *',
+      '.dealer-hero-banner .container > *',
+      '.dealers-hero-wrap .container > *',
+      '.faqs-hero-banner .container > *',
+      '.cushion-hero-section .container > *',
+      '.mattress-hero-section .container > *',
+      '.pillow-hero-section .container > *',
+      '.cat-hero .container > *',
+      '.page-hero .container > *',
+      '.popular-products-heading'
+    ];
+    document.querySelectorAll(heroSelectors.join(', ')).forEach((el, idx) => {
+      setIfMissing(el, idx % 2 === 0 ? 'fade-down' : 'fade-up', Math.min(idx * 100, 300));
+    });
+
+    // Section Headers & Top Banners
+    const headerSelectors = [
+      '.flyer-top-banner',
+      '.flyer-headline-center',
+      '.why-header-box',
+      '.popular-header',
+      '.locate-top-header',
+      '.guarantee-header',
+      '.section-header',
+      '.cert-section-wrap h2',
+      '.gallery-section-wrap h2',
+      '.regional-enquiry-wrap h2',
+      '.map-section-wrap h2'
+    ];
+    document.querySelectorAll(headerSelectors.join(', ')).forEach((el) => {
+      setIfMissing(el, 'fade-up', 0);
+    });
+
+    // Two-column Split Layouts (left slides right, right slides left)
+    const splitContainers = [
+      '.benefits-grid',
+      '.testimonials-grid',
+      '.blog-featured-card',
+      '.process-contact-grid',
+      '.faq-grid',
+      '.split-product-row',
+      '.about-grid',
+      '.about-unlock-grid',
+      '.about-why-grid',
+      '.about-manufacture-grid',
+      '.about-qa-block',
+      '.pdetail-grid',
+      '.contact-grid',
+      '.contact-grid-container',
+      '.adv-top-grid',
+      '.locator-wrapper',
+      '.guarantee-banner-card'
+    ];
+    document.querySelectorAll(splitContainers.join(', ')).forEach((container) => {
+      const children = Array.from(container.children).filter(
+        (c) => c.tagName !== 'SCRIPT' && c.tagName !== 'STYLE'
+      );
+      children.forEach((child, i) => {
+        if (child.querySelector('.testimonial-cards-stack, .process-steps-list, .faq-accordion-group')) {
+          const heading = child.querySelector('h2, .section-title');
+          if (heading) setIfMissing(heading, 'fade-up', 0);
+          return;
+        }
+        const anim = i % 2 === 0 ? 'fade-right' : 'fade-left';
+        setIfMissing(child, anim, i * 100);
+      });
+    });
+
+    // Staggered Card Grids & Lists (50ms-stepped delays for AOS 2.3.0)
+    const staggeredGroups = [
+      { parent: '.flyer-pillars-grid', anim: 'fade-up', step: 100 },
+      { parent: '.flyer-benefits-strip', anim: 'zoom-in-up', step: 50 },
+      { parent: '.why-icons-grid', anim: 'fade-up', step: 100 },
+      { parent: '.why-features-grid', anim: 'fade-up', step: 100 },
+      { parent: '.arch-cards-row', anim: 'slide-up', step: 100 },
+      { parent: '.testimonial-cards-stack', anim: 'fade-left', step: 100 },
+      { parent: '.locate-grid-cities', anim: 'zoom-in', step: 50 },
+      { parent: '.locate-grid', anim: 'zoom-in', step: 50 },
+      { parent: '.process-steps-list', anim: 'fade-right', step: 100 },
+      { parent: '.faq-accordion-group', anim: 'fade-up', step: 50 },
+      { parent: '.popular-products-grid', anim: 'fade-up', step: 100 },
+      { parent: '.mattress-grid', anim: 'fade-up', step: 100 },
+      { parent: '.pillow-grid', anim: 'fade-up', step: 100 },
+      { parent: '.cushion-grid', anim: 'fade-up', step: 100 },
+      { parent: '.prod-grid', anim: 'fade-up', step: 100 },
+      { parent: '.gallery-grid', anim: 'zoom-in', step: 50 },
+      { parent: '.cert-grid', anim: 'zoom-in', step: 100 },
+      { parent: '.trust-stats-grid', anim: 'zoom-in', step: 100 },
+      { parent: '.about-stats-grid', anim: 'zoom-in', step: 100 },
+      { parent: '.about-mv-grid', anim: 'slide-up', step: 100 },
+      { parent: '.dealers-grid', anim: 'fade-up', step: 50 },
+      { parent: '.grid-3-col', anim: 'fade-up', step: 100 },
+      { parent: '.grid-2-col', anim: 'fade-up', step: 100 },
+      { parent: '.grid-1-col', anim: 'fade-up', step: 100 },
+      { parent: '.blog-grid', anim: 'fade-up', step: 100 },
+      { parent: '.footer-main-grid', anim: 'fade-up', step: 100 }
+    ];
+    staggeredGroups.forEach(({ parent, anim, step }) => {
+      document.querySelectorAll(parent).forEach((group) => {
+        Array.from(group.children).forEach((child, idx) => {
+          setIfMissing(child, anim, Math.min(idx * step, 400));
+        });
+      });
+    });
+
+    // Alternating feature rows (advantages page)
+    document.querySelectorAll('.feature-row-card').forEach((card, idx) => {
+      setIfMissing(card, idx % 2 === 0 ? 'fade-right' : 'fade-left', 0);
+    });
+
+    // Standalone showcase / banner / form wrappers
+    const standaloneSelectors = [
+      '.video-wrapper',
+      '.about-cta-band .container',
+      '.guarantee-form-card',
+      '.dealer-form-card',
+      '.contact-form-card',
+      '.contact-info-card',
+      '.faq-search-card',
+      '.faq-item-card',
+      '.faq-help-cta-card',
+      '.state-header-wrap',
+      '.blog-article-wrapper > *',
+      '.map-section-wrap iframe'
+    ];
+    document.querySelectorAll(standaloneSelectors.join(', ')).forEach((el) => {
+      setIfMissing(el, 'zoom-in', 50);
+    });
+
+    // Generic fallback for section titles
+    document.querySelectorAll('section > .container > .section-title').forEach((el) => {
+      if (!el.closest('.hero-section')) {
+        setIfMissing(el, 'fade-up', 0);
+      }
+    });
+  }
+
+  applySiteAOSAttributes();
+
+  if (typeof window.AOS !== 'undefined') {
+    window.AOS.init({
+      duration: 750,
+      easing: 'ease-out-cubic',
+      once: true,
+      offset: 60
+    });
+  }
+
+  // 14. Homepage Testimonial Review Slider
+  const testimonialSlider = document.getElementById('testimonialSlider');
+  const testimonialTrack = document.getElementById('testimonialSliderTrack');
+  if (testimonialSlider && testimonialTrack) {
+    const slides = Array.from(testimonialTrack.querySelectorAll('.t-slide'));
+    const prevBtn = document.getElementById('tSliderPrev');
+    const nextBtn = document.getElementById('tSliderNext');
+    const dotsWrap = document.getElementById('tSliderDots');
+
+    if (slides.length > 0) {
+      let currentIdx = 0;
+      let autoTimer = null;
+      const dots = [];
+
+      if (dotsWrap) {
+        dotsWrap.innerHTML = '';
+        slides.forEach((_, idx) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = `t-slider-dot${idx === 0 ? ' active' : ''}`;
+          dot.setAttribute('aria-label', `Show review ${idx + 1}`);
+          dot.addEventListener('click', () => {
+            goToSlide(idx);
+            restartAuto();
+          });
+          dotsWrap.appendChild(dot);
+          dots.push(dot);
+        });
+      }
+
+      function goToSlide(index) {
+        currentIdx = (index + slides.length) % slides.length;
+        testimonialTrack.style.transform = `translateX(-${currentIdx * 100}%)`;
+        dots.forEach((dot, i) => {
+          dot.classList.toggle('active', i === currentIdx);
+        });
+      }
+
+      function startAuto() {
+        stopAuto();
+        autoTimer = setInterval(() => {
+          goToSlide(currentIdx + 1);
+        }, 4500);
+      }
+
+      function stopAuto() {
+        if (autoTimer) {
+          clearInterval(autoTimer);
+          autoTimer = null;
+        }
+      }
+
+      function restartAuto() {
+        stopAuto();
+        startAuto();
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          goToSlide(currentIdx - 1);
+          restartAuto();
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          goToSlide(currentIdx + 1);
+          restartAuto();
+        });
+      }
+
+      testimonialSlider.addEventListener('mouseenter', stopAuto);
+      testimonialSlider.addEventListener('mouseleave', startAuto);
+
+      let touchStartX = 0;
+      testimonialSlider.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        stopAuto();
+      }, { passive: true });
+
+      testimonialSlider.addEventListener('touchend', (e) => {
+        const diff = touchStartX - e.changedTouches[0].screenX;
+        if (Math.abs(diff) > 40) {
+          goToSlide(diff > 0 ? currentIdx + 1 : currentIdx - 1);
+        }
+        startAuto();
+      }, { passive: true });
+
+      startAuto();
+    }
   }
 });
