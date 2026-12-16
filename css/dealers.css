@@ -1,0 +1,1397 @@
+/* ===================================================================
+   INDOFRENCH — DEALER LOCATOR & CITY DEALER DETAIL PAGES
+   Matches uploaded reference screenshot & indofrench.in/dealers +
+   indofrench.in/indofrench-<city> while integrating with project theme.
+   =================================================================== */
+
+:root {
+  --dealer-navy: #1c407c;
+  --dealer-navy-deep: #002b73;
+  --dealer-green: #1c7a01;
+  --dealer-green-hover: #156201;
+  --dealer-slate: #475569;
+  --dealer-border: #e2e8f0;
+  --dealer-bg-soft: #f8fafc;
+}
+
+/* ================= SHARED HEADER & TICKER OVERRIDES ================= */
+.topbar-ticker {
+  background-color: #002b73 !important;
+  color: #ffffff !important;
+  height: 42px !important;
+  overflow: hidden !important;
+  position: relative !important;
+  z-index: 1000 !important;
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+.topbar-marquee-track {
+  display: inline-flex !important;
+  align-items: center !important;
+  white-space: nowrap !important;
+  gap: 36px !important;
+  width: max-content !important;
+  will-change: transform !important;
+  animation: tickerAutoScroll 30s linear infinite !important;
+}
+
+@keyframes tickerAutoScroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.ticker-phrase {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  letter-spacing: 0.25px !important;
+  flex-shrink: 0 !important;
+}
+
+.header {
+  background: #ffffff !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  position: sticky !important;
+  top: 0 !important;
+  left: 0 !important;
+  z-index: 999 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+}
+
+.header-inner {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  height: 84px !important;
+  max-width: 1320px !important;
+  margin: 0 auto !important;
+  padding: 0 24px !important;
+}
+
+.nav-menu {
+  display: flex !important;
+  align-items: center !important;
+  gap: 32px !important;
+}
+
+.nav-link {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: #1c407c !important;
+  text-decoration: none !important;
+  padding: 6px 0 !important;
+  transition: color 0.2s ease !important;
+}
+
+.nav-link:hover {
+  color: #1c7a01 !important;
+}
+
+.btn-locate-store {
+  background-color: #1c407c !important;
+  color: #ffffff !important;
+  padding: 10px 24px !important;
+  border-radius: 6px !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  box-shadow: 0 2px 6px rgba(28, 64, 124, 0.25) !important;
+  transition: background-color 0.2s ease, transform 0.15s ease !important;
+}
+
+.btn-locate-store:hover {
+  background-color: #153466 !important;
+  transform: translateY(-1px) !important;
+  color: #ffffff !important;
+}
+
+.btn-contact-header {
+  background-color: #1c7a01 !important;
+  color: #ffffff !important;
+  padding: 10px 24px !important;
+  border-radius: 6px !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  box-shadow: 0 2px 6px rgba(28, 122, 1, 0.25) !important;
+  transition: background-color 0.2s ease, transform 0.15s ease !important;
+}
+
+.btn-contact-header:hover {
+  background-color: #156201 !important;
+  transform: translateY(-1px) !important;
+  color: #ffffff !important;
+}
+
+/* ===================================================================
+   DEALER.HTML — HERO BANNER (EXACT MATCH TO UPLOADED SCREENSHOT)
+   =================================================================== */
+.dealers-hero-banner {
+  position: relative;
+  background:
+    linear-gradient(rgba(16, 48, 102, 0.74), rgba(16, 48, 102, 0.80)),
+    url('../assets/dealers/hero-dealers.webp') center 48% / cover no-repeat;
+  min-height: 235px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 58px 24px 62px;
+  color: #ffffff;
+}
+
+.dealers-hero-eyebrow {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #39b526;
+  letter-spacing: 0.4px;
+  margin-bottom: 10px;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+}
+
+.dealers-hero-banner h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(2rem, 3.6vw, 2.85rem);
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+/* ===================================================================
+   DEALER.HTML — MAIN LOCATOR SECTION & SEARCH BAR
+   =================================================================== */
+.dealer-locator-main {
+  max-width: 1120px;
+  margin: 44px auto 86px;
+  padding: 0 24px;
+}
+
+.dealer-state-section {
+  margin-bottom: 52px;
+}
+
+.dealer-state-section:last-of-type {
+  margin-bottom: 12px;
+}
+
+.dealer-state-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 26px;
+  min-height: 44px;
+}
+
+.dealer-state-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(1.75rem, 2.5vw, 2.15rem);
+  font-weight: 800;
+  margin: 0;
+  text-align: center;
+  letter-spacing: -0.01em;
+}
+
+.dealer-state-title.title-blue {
+  color: var(--dealer-navy);
+}
+
+.dealer-state-title.title-green {
+  color: var(--dealer-green);
+}
+
+/* Top-right Search City input box aligned with "Tamil Nadu" heading */
+.dealer-search-wrap {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 245px;
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 0 12px;
+  height: 42px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dealer-search-wrap:focus-within {
+  border-color: var(--dealer-navy);
+  box-shadow: 0 0 0 3px rgba(28, 64, 124, 0.12);
+}
+
+.dealer-search-wrap .search-icon {
+  color: #94a3b8;
+  font-size: 14px;
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+
+.dealer-search-input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  color: #1e293b;
+  background: transparent;
+}
+
+.dealer-search-input::placeholder {
+  color: #94a3b8;
+}
+
+.dealer-search-clear {
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 2px 4px;
+  font-size: 15px;
+  line-height: 1;
+  display: none;
+}
+
+.dealer-search-clear.visible {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dealer-search-clear:hover {
+  color: #1c407c;
+}
+
+/* Search feedback & Empty State */
+.dealer-search-status {
+  text-align: center;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #475569;
+  margin: -10px 0 24px;
+  display: none;
+}
+
+.dealer-search-status.visible {
+  display: block;
+}
+
+.dealer-empty-state {
+  display: none;
+  text-align: center;
+  padding: 56px 24px;
+  background: #f8fafc;
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 14px;
+  margin: 16px 0 40px;
+}
+
+.dealer-empty-state.visible {
+  display: block;
+}
+
+.dealer-empty-state i {
+  font-size: 40px;
+  color: #94a3b8;
+  margin-bottom: 14px;
+}
+
+.dealer-empty-state h3 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.35rem;
+  color: var(--dealer-navy);
+  margin: 0 0 8px;
+}
+
+.dealer-empty-state p {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem;
+  color: var(--dealer-slate);
+  margin: 0 0 20px;
+}
+
+.dealer-empty-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--dealer-green);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 22px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.dealer-empty-reset-btn:hover {
+  background: var(--dealer-green-hover);
+}
+
+/* ===================================================================
+   EXACT GRID LAYOUTS (4-COL TN & KL, 2-COL AP & KA, 1-COL TS/MH/PY/DL)
+   =================================================================== */
+.dealer-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px 22px;
+}
+
+.dealer-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.dealer-grid-1 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+/* City Card */
+.dealer-city-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  text-decoration: none;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+  transition: transform 0.26s ease, box-shadow 0.26s ease;
+  cursor: pointer;
+}
+
+.dealer-city-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 30px rgba(0, 43, 115, 0.16);
+}
+
+.dealer-city-thumb {
+  width: 100%;
+  overflow: hidden;
+  background: #e2e8f0;
+  position: relative;
+}
+
+.dealer-grid-4 .dealer-city-thumb {
+  height: 196px;
+}
+
+.dealer-grid-2 .dealer-city-thumb {
+  height: 252px;
+}
+
+.dealer-grid-1 .dealer-city-thumb {
+  height: 290px;
+}
+
+.dealer-city-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.dealer-city-card:hover .dealer-city-thumb img {
+  transform: scale(1.05);
+}
+
+.dealer-city-bar {
+  width: 100%;
+  text-align: center;
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  padding: 10px 14px;
+  line-height: 1.3;
+  box-sizing: border-box;
+  transition: background-color 0.2s ease;
+}
+
+.dealer-grid-2 .dealer-city-bar,
+.dealer-grid-1 .dealer-city-bar {
+  font-size: 16.5px;
+  padding: 11px 16px;
+}
+
+.dealer-city-bar.bar-green {
+  background-color: var(--dealer-green);
+}
+
+.dealer-city-card:hover .dealer-city-bar.bar-green {
+  background-color: var(--dealer-green-hover);
+}
+
+.dealer-city-bar.bar-blue {
+  background-color: var(--dealer-navy);
+}
+
+.dealer-city-card:hover .dealer-city-bar.bar-blue {
+  background-color: var(--dealer-navy-deep);
+}
+
+/* ===================================================================
+   CITY DETAIL PAGE (indofrench-<city>.html)
+   Exact visual match to live indofrench.in/indofrench-<city>
+   integrated cleanly with the Indofrench project header & footer.
+   =================================================================== */
+
+/* 1. Full-Color Panoramic City Hero Banner (Left-aligned bold title) */
+.city-detail-hero {
+  position: relative;
+  min-height: 235px;
+  display: flex;
+  align-items: center;
+  padding: 46px 24px 50px;
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+/* Soft subtle left readability mist only on small screens where landmark may overlap text */
+.city-detail-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.05) 45%, rgba(255, 255, 255, 0) 70%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.city-detail-hero-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.city-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(6px);
+  padding: 5px 14px;
+  border-radius: 9999px;
+  margin-bottom: 14px;
+}
+
+.city-breadcrumb a {
+  color: #002b73;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.city-breadcrumb a:hover {
+  color: #1c7a01;
+}
+
+.city-breadcrumb .sep {
+  opacity: 0.55;
+  font-size: 10px;
+}
+
+.city-detail-hero h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(2.5rem, 4.6vw, 3.85rem);
+  font-weight: 800;
+  color: #000000;
+  margin: 0;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 14px rgba(255, 255, 255, 0.55);
+}
+
+/* 2. Two-Column City Intro Section with Staggered Mattress Photos */
+.city-intro-section {
+  background: #ffffff;
+  padding: 54px 24px 44px;
+}
+
+.city-intro-container {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.city-intro-left {
+  text-align: left;
+}
+
+.city-intro-heading {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+  font-weight: 800;
+  color: #000000;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  margin: 0 0 12px;
+  line-height: 1.2;
+}
+
+.city-intro-subtitle {
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(1.08rem, 1.5vw, 1.28rem);
+  font-weight: 700;
+  color: var(--dealer-green);
+  line-height: 1.38;
+  margin: 0 0 18px;
+}
+
+.city-intro-desc {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.96rem;
+  line-height: 1.72;
+  color: #334155;
+  margin: 0 0 28px;
+}
+
+.city-intro-actions {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn-city-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #4aa832;
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  padding: 11px 24px;
+  border-radius: 6px;
+  text-decoration: none;
+  box-shadow: 0 3px 10px rgba(28, 122, 1, 0.22);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-city-primary:hover {
+  background-color: var(--dealer-green);
+  transform: translateY(-2px);
+  color: #ffffff;
+}
+
+.btn-city-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #ffffff;
+  color: var(--dealer-navy);
+  border: 1.5px solid var(--dealer-navy);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  padding: 10px 20px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-city-secondary:hover {
+  background-color: var(--dealer-navy);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Right single Indofrench product showcase image */
+.city-intro-gallery {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.city-intro-photo {
+  width: 100%;
+  max-width: 460px;
+  height: 340px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
+  background: #f1f5f9;
+}
+
+.city-intro-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 3. Our Dealers in <City> (Horizontal Cards Left + Interactive Map Right) */
+.city-dealers-section {
+  background: #ffffff;
+  padding: 20px 24px 68px;
+}
+
+.city-dealers-container {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.city-dealers-heading {
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(1.3rem, 2vw, 1.55rem);
+  font-weight: 800;
+  color: var(--dealer-green);
+  margin: 0 0 22px;
+  text-align: left;
+}
+
+.city-dealers-split {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.dealer-list-column {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Horizontal Dealer Card (Image left, light gray details box right) */
+.dealer-store-card {
+  display: grid;
+  grid-template-columns: 196px 1fr;
+  gap: 12px;
+  background: transparent;
+  align-items: stretch;
+  transition: transform 0.2s ease;
+}
+
+.dealer-store-card.is-active .dealer-store-body {
+  border-color: var(--dealer-navy);
+  box-shadow: 0 6px 20px rgba(0, 43, 115, 0.12);
+}
+
+.dealer-store-media {
+  position: relative;
+  width: 100%;
+  min-height: 174px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+.dealer-store-media.is-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: #ffffff;
+}
+
+.dealer-store-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dealer-store-media.is-logo img {
+  object-fit: contain;
+  max-width: 88%;
+  max-height: 132px;
+}
+
+.dealer-store-body {
+  background: #f2f3f5;
+  border: 1.5px solid #e6e8ec;
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dealer-store-card:hover .dealer-store-body {
+  border-color: #cbd5e1;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+}
+
+.dealer-store-top {
+  margin-bottom: 14px;
+}
+
+.dealer-store-name {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.06rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 6px;
+  line-height: 1.3;
+}
+
+.dealer-address-label {
+  display: block;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #1e293b;
+  margin-bottom: 4px;
+}
+
+.dealer-store-address {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: #334155;
+  margin: 0;
+}
+
+/* Side-by-side Navy Get Directions + Green Call Buttons */
+.dealer-store-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.btn-dealer-directions,
+.btn-dealer-website {
+  flex: 1 1 135px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--dealer-navy);
+  color: #ffffff;
+  border-radius: 6px;
+  padding: 9px 14px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-dealer-directions:hover,
+.btn-dealer-website:hover {
+  background-color: var(--dealer-navy-deep);
+  transform: translateY(-1px);
+  color: #ffffff;
+}
+
+.dealer-phone-btn {
+  flex: 1 1 135px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--dealer-green);
+  color: #ffffff;
+  border-radius: 6px;
+  padding: 9px 14px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.dealer-phone-btn:hover {
+  background-color: var(--dealer-green-hover);
+  transform: translateY(-1px);
+  color: #ffffff;
+}
+
+/* Right Column: Sticky Interactive Google Map */
+.dealer-map-column {
+  position: sticky;
+  top: 104px;
+}
+
+.dealer-map-card {
+  background: #f2f3f5;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+}
+
+.dealer-map-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.dealer-map-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--dealer-navy-deep);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.dealer-map-title i {
+  color: var(--dealer-green);
+}
+
+.dealer-map-count {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--dealer-green);
+  background: #ecfdf5;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  white-space: nowrap;
+}
+
+.dealer-map-iframe {
+  width: 100%;
+  height: 495px;
+  border: 0;
+  display: block;
+}
+
+.dealer-map-tip {
+  padding: 9px 14px;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.78rem;
+  color: #64748b;
+  text-align: center;
+}
+
+/* 4. Why Choose Us? Section (Exact light gray rounded squares) */
+.city-why-section {
+  background: #ffffff;
+  padding: 20px 24px 72px;
+}
+
+.city-why-container {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.city-why-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(1.85rem, 2.8vw, 2.3rem);
+  font-weight: 800;
+  color: #000000;
+  margin: 0 0 32px;
+  text-align: left;
+}
+
+.city-why-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.city-why-card {
+  background: #f2f2f2;
+  border-radius: 14px;
+  padding: 34px 20px 28px;
+  text-align: center;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.city-why-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px rgba(0, 43, 115, 0.09);
+}
+
+.city-why-card img {
+  width: 82px;
+  height: 82px;
+  object-fit: contain;
+  margin: 0 auto 18px;
+  display: block;
+}
+
+.city-why-card h3 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #000000;
+  margin: 0;
+  line-height: 1.32;
+}
+
+/* 5. Popular Products — Deep Navy Section with Arched-Top Cards */
+.city-products-section {
+  background: #1b3d7a;
+  padding: 64px 24px 78px;
+}
+
+.city-products-container {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.city-products-header {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.city-products-eyebrow {
+  display: inline-block;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #39b526;
+  margin-bottom: 8px;
+}
+
+.city-products-header h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(1.9rem, 3.2vw, 2.55rem);
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.city-products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.city-product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.25s ease;
+}
+
+.city-product-card:hover {
+  transform: translateY(-5px);
+}
+
+.city-product-arch {
+  width: 100%;
+  height: 360px;
+  border-radius: 130px 130px 18px 18px;
+  overflow: hidden;
+  background: #0f2957;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+}
+
+.city-product-arch img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.city-product-card:hover .city-product-arch img {
+  transform: scale(1.05);
+}
+
+.city-product-overlay-box {
+  width: 90%;
+  margin-top: -78px;
+  position: relative;
+  z-index: 2;
+  background: #002b73;
+  border-radius: 14px;
+  padding: 20px 22px 22px;
+  color: #ffffff;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.26);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.city-product-overlay-box h3 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 8px;
+}
+
+.city-product-overlay-box p {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.87rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.86);
+  margin: 0 0 14px;
+  flex: 1;
+}
+
+.btn-product-shop {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #4ade80;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s ease, gap 0.2s ease;
+}
+
+.btn-product-shop:hover {
+  color: #86efac;
+  gap: 11px;
+}
+
+/* 6. "A Purchase That's Completely Customer Friendly" — Navy Banner + 5 Dark Navy Arched Tiles */
+.city-comfort-section {
+  background: #ffffff;
+  padding: 64px 24px 68px;
+}
+
+.city-comfort-container {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.city-comfort-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.city-comfort-eyebrow {
+  display: block;
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #000000;
+  margin-bottom: 6px;
+}
+
+.city-comfort-header h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(1.85rem, 3vw, 2.4rem);
+  font-weight: 800;
+  color: var(--dealer-green);
+  margin: 0;
+}
+
+.city-comfort-navy-box {
+  background: #1b3d7a;
+  border-radius: 16px;
+  padding: 32px 26px;
+  box-shadow: 0 12px 30px rgba(0, 43, 115, 0.16);
+}
+
+.city-comfort-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px;
+}
+
+.city-comfort-item {
+  background: #002b73;
+  border-radius: 75px 75px 14px 14px;
+  padding: 34px 14px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.22s ease, background-color 0.22s ease;
+}
+
+.city-comfort-item:hover {
+  transform: translateY(-4px);
+  background: #00358c;
+}
+
+.city-comfort-item img {
+  width: 62px;
+  height: 62px;
+  object-fit: contain;
+  margin: 0 auto 16px;
+  display: block;
+}
+
+.city-comfort-item span {
+  display: block;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #4ade80;
+  line-height: 1.35;
+}
+
+/* 7. Nearby Cities Quick Links Strip */
+.city-nearby-section {
+  background: #f4f7fb;
+  border-top: 1px solid #e2e8f0;
+  padding: 38px 24px;
+}
+
+.city-nearby-container {
+  max-width: 1140px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.city-nearby-container h3 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin: 0 0 16px;
+  color: var(--dealer-navy-deep);
+}
+
+.city-nearby-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.city-nearby-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  color: var(--dealer-navy-deep);
+  border: 1.5px solid #cbd5e1;
+  border-radius: 9999px;
+  padding: 7px 16px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.city-nearby-pill:hover,
+.city-nearby-pill.active-pill {
+  background: var(--dealer-green);
+  border-color: var(--dealer-green);
+  color: #ffffff;
+}
+
+.city-nearby-pill.all-cities-pill {
+  background: var(--dealer-navy);
+  color: #ffffff;
+  border-color: var(--dealer-navy);
+}
+
+.city-nearby-pill.all-cities-pill:hover {
+  background: var(--dealer-navy-deep);
+  border-color: var(--dealer-navy-deep);
+  color: #ffffff;
+}
+
+/* ===================================================================
+   RESPONSIVE BREAKPOINTS
+   =================================================================== */
+@media (max-width: 991px) {
+  .dealer-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .city-intro-container {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .city-intro-gallery {
+    justify-content: center;
+  }
+
+  .city-dealers-split {
+    grid-template-columns: 1fr;
+  }
+
+  .dealer-map-column {
+    position: static;
+  }
+
+  .dealer-map-iframe {
+    height: 360px;
+  }
+
+  .city-why-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .city-products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .city-comfort-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .dealers-hero-banner {
+    min-height: 190px;
+    padding: 44px 16px 46px;
+  }
+
+  .dealer-locator-main {
+    margin: 32px auto 64px;
+    padding: 0 16px;
+  }
+
+  .dealer-state-header {
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  .dealer-search-wrap {
+    position: static;
+    transform: none;
+    width: 100%;
+    max-width: 340px;
+    box-sizing: border-box;
+  }
+
+  .dealer-grid-4 {
+    gap: 14px;
+  }
+
+  .dealer-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .dealer-grid-4 .dealer-city-thumb {
+    height: 158px;
+  }
+
+  .dealer-grid-2 .dealer-city-thumb,
+  .dealer-grid-1 .dealer-city-thumb {
+    height: 215px;
+  }
+
+  .city-detail-hero {
+    min-height: 190px;
+    padding: 36px 16px;
+  }
+
+  .city-detail-hero::before {
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.35) 60%, rgba(255, 255, 255, 0.1) 100%);
+  }
+
+  .city-intro-section,
+  .city-dealers-section,
+  .city-why-section,
+  .city-products-section,
+  .city-comfort-section {
+    padding: 40px 16px;
+  }
+
+  .city-intro-photo {
+    height: 230px;
+  }
+
+  .city-intro-photo.photo-stagger {
+    margin-top: 32px;
+  }
+
+  .dealer-store-card {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .dealer-store-media {
+    min-height: 190px;
+    max-height: 210px;
+  }
+
+  .city-products-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .city-product-arch {
+    height: 300px;
+  }
+
+  .city-comfort-navy-box {
+    padding: 22px 16px;
+  }
+
+  .city-comfort-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .city-comfort-item {
+    border-radius: 48px 48px 12px 12px;
+    padding: 24px 10px 18px;
+  }
+}
+
+@media (max-width: 460px) {
+  .dealer-grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .dealer-grid-4 .dealer-city-thumb {
+    height: 210px;
+  }
+
+  .city-why-grid {
+    grid-template-columns: 1fr;
+  }
+}

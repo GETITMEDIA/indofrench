@@ -3022,6 +3022,10 @@ h1, h2, h3, h4, h5, h6 {
 
 .locate-city-card {
   position: relative;
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
   border-radius: 12px;
   overflow: hidden;
   height: 100%;

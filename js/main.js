@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Inject "Locate A Store" button inside the mobile drawer menu
     if (!navMenu.querySelector('.mobile-drawer-locate-btn')) {
       const locateBtn = document.createElement('a');
-      locateBtn.href = 'dealers.html';
+      locateBtn.href = 'dealer.html';
       locateBtn.className = 'mobile-drawer-locate-btn';
       locateBtn.innerHTML = 'Locate A Store <i class="fa-solid fa-location-dot" style="margin-left: 6px;"></i>';
       navMenu.appendChild(locateBtn);
