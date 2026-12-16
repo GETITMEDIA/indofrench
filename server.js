@@ -23,13 +23,27 @@ const server = http.createServer((req, res) => {
   let reqUrl = req.url.split('?')[0];
   if (reqUrl === '/') reqUrl = '/index.html';
 
-  const filePath = path.join(ROOT, decodeURIComponent(reqUrl));
+  let decodedUrl;
+  try {
+    decodedUrl = decodeURIComponent(reqUrl);
+  } catch {
+    res.writeHead(400, { 'Content-Type': 'text/plain' });
+    res.end('400 Bad Request');
+    return;
+  }
+
+  let filePath = path.join(ROOT, decodedUrl);
 
   // Security check: ensure within ROOT
   if (!filePath.startsWith(ROOT)) {
     res.writeHead(403);
     res.end('Forbidden');
     return;
+  }
+
+  // Support extensionless clean URLs like /indofrench-chennai or /dealer
+  if (!path.extname(filePath) && fs.existsSync(filePath + '.html')) {
+    filePath = filePath + '.html';
   }
 
   fs.stat(filePath, (err, stats) => {
