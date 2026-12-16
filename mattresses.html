@@ -94,14 +94,16 @@
 
     .mattress-card-img-wrap {
       position: relative;
-      height: 260px;
+      aspect-ratio: 1 / 1;
+      width: 100%;
       overflow: hidden;
-      background: #f1f5f9;
+      background: #ffffff;
     }
     .mattress-card-img-wrap img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      display: block;
       transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .mattress-card:hover .mattress-card-img-wrap img {
@@ -286,7 +288,7 @@
         <article class="mattress-card">
           <div class="mattress-card-img-wrap">
             <span class="mattress-badge">100% Natural Latex</span>
-            <img src="assets/download_from_wix/1 (6).webp" alt="Single Size Natural Latex Mattress">
+            <img src="assets/matters/single_size_matters.png" alt="Single Size Natural Latex Mattress">
           </div>
           <div class="mattress-card-body">
             <h2 class="mattress-card-title">Single Size Mattress</h2>
@@ -298,59 +300,11 @@
           </div>
         </article>
 
-        <!-- 2. Diwan Size Mattress -->
-        <article class="mattress-card">
-          <div class="mattress-card-img-wrap">
-            <span class="mattress-badge">Organic Comfort</span>
-            <img src="assets/download_from_wix/2 (10).webp" alt="Diwan Size Natural Latex Mattress">
-          </div>
-          <div class="mattress-card-body">
-            <h2 class="mattress-card-title">Diwan Size Mattress</h2>
-            <p class="mattress-card-text">Specially tailored for classic Diwan daybeds. Offers zero-motion transfer, hypo-allergenic durability, and plush organic cotton cover.</p>
-            <div class="mattress-card-footer">
-              <span class="mattress-price-tag">From ₹ 16,430</span>
-              <a href="diwansize-mattress.html" class="btn-more-details">More Details <i class="fa-solid fa-arrow-right"></i></a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 3. King Size Mattress -->
-        <article class="mattress-card">
-          <div class="mattress-card-img-wrap">
-            <span class="mattress-badge">Royal Luxury</span>
-            <img src="assets/download_from_wix/regal-rest.webp" alt="King Size Natural Latex Mattress">
-          </div>
-          <div class="mattress-card-body">
-            <h2 class="mattress-card-title">King Size Mattress</h2>
-            <p class="mattress-card-text">The ultimate master bedroom luxury. Expansive pincore latex design for maximum space, zero partner disturbance, and back pain relief.</p>
-            <div class="mattress-card-footer">
-              <span class="mattress-price-tag">From ₹ 28,900</span>
-              <a href="kingsize-mattress.html" class="btn-more-details">More Details <i class="fa-solid fa-arrow-right"></i></a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 4. Customizable -->
-        <article class="mattress-card">
-          <div class="mattress-card-img-wrap">
-            <span class="mattress-badge">Custom Tailored</span>
-            <img src="assets/download_from_wix/4 (2).webp" alt="Customizable Natural Latex Mattress">
-          </div>
-          <div class="mattress-card-body">
-            <h2 class="mattress-card-title">Customizable Mattress</h2>
-            <p class="mattress-card-text">Custom dimensions, thickness, and dual-firmness zones crafted to your precise bed frame dimensions and personal sleep preferences.</p>
-            <div class="mattress-card-footer">
-              <span class="mattress-price-tag">Custom Quote</span>
-              <a href="customsize-mattress.html" class="btn-more-details">More Details <i class="fa-solid fa-arrow-right"></i></a>
-            </div>
-          </div>
-        </article>
-
-        <!-- 5. Double Size Mattress -->
+        <!-- 2. Double Size Mattress -->
         <article class="mattress-card">
           <div class="mattress-card-img-wrap">
             <span class="mattress-badge">Popular Choice</span>
-            <img src="assets/download_from_wix/3 (10).webp" alt="Double Size Natural Latex Mattress">
+            <img src="assets/matters/double_size_matters.png" alt="Double Size Natural Latex Mattress">
           </div>
           <div class="mattress-card-body">
             <h2 class="mattress-card-title">Double Size Mattress</h2>
@@ -362,11 +316,27 @@
           </div>
         </article>
 
-        <!-- 6. Queen Size Mattress -->
+        <!-- 3. King Size Mattress -->
+        <article class="mattress-card">
+          <div class="mattress-card-img-wrap">
+            <span class="mattress-badge">Royal Luxury</span>
+            <img src="assets/matters/king_size_matters.png" alt="King Size Natural Latex Mattress">
+          </div>
+          <div class="mattress-card-body">
+            <h2 class="mattress-card-title">King Size Mattress</h2>
+            <p class="mattress-card-text">The ultimate master bedroom luxury. Expansive pincore latex design for maximum space, zero partner disturbance, and back pain relief.</p>
+            <div class="mattress-card-footer">
+              <span class="mattress-price-tag">From ₹ 28,900</span>
+              <a href="kingsize-mattress.html" class="btn-more-details">More Details <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Queen Size Mattress -->
         <article class="mattress-card">
           <div class="mattress-card-img-wrap">
             <span class="mattress-badge">Bestseller</span>
-            <img src="assets/download_from_wix/7 (1).webp" alt="Queen Size Natural Latex Mattress">
+            <img src="assets/matters/quuen_size_matters.png" alt="Queen Size Natural Latex Mattress">
           </div>
           <div class="mattress-card-body">
             <h2 class="mattress-card-title">Queen Size Mattress</h2>
@@ -374,6 +344,38 @@
             <div class="mattress-card-footer">
               <span class="mattress-price-tag">From ₹ 24,800</span>
               <a href="queensize-mattress.html" class="btn-more-details">More Details <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. Diwan Size Mattress -->
+        <article class="mattress-card">
+          <div class="mattress-card-img-wrap">
+            <span class="mattress-badge">Organic Comfort</span>
+            <img src="assets/matters/diwan_size_matters.png" alt="Diwan Size Natural Latex Mattress">
+          </div>
+          <div class="mattress-card-body">
+            <h2 class="mattress-card-title">Diwan Size Mattress</h2>
+            <p class="mattress-card-text">Specially tailored for classic Diwan daybeds. Offers zero-motion transfer, hypo-allergenic durability, and plush organic cotton cover.</p>
+            <div class="mattress-card-footer">
+              <span class="mattress-price-tag">From ₹ 16,430</span>
+              <a href="diwansize-mattress.html" class="btn-more-details">More Details <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. Customizable -->
+        <article class="mattress-card">
+          <div class="mattress-card-img-wrap">
+            <span class="mattress-badge">Custom Tailored</span>
+            <img src="assets/matters/customiz_matters.png" alt="Customizable Natural Latex Mattress">
+          </div>
+          <div class="mattress-card-body">
+            <h2 class="mattress-card-title">Customizable Mattress</h2>
+            <p class="mattress-card-text">Custom dimensions, thickness, and dual-firmness zones crafted to your precise bed frame dimensions and personal sleep preferences.</p>
+            <div class="mattress-card-footer">
+              <span class="mattress-price-tag">Custom Quote</span>
+              <a href="customsize-mattress.html" class="btn-more-details">More Details <i class="fa-solid fa-arrow-right"></i></a>
             </div>
           </div>
         </article>

@@ -1272,4 +1272,65 @@ document.addEventListener('DOMContentLoaded', () => {
       startAuto();
     }
   }
+
+  // Image View / Lightbox Button for all product cards & detail galleries
+  const imgContainers = document.querySelectorAll(
+    '.mattress-card-img-wrap, .pillow-card-img-wrap, .cushion-card-img-wrap, .prod-img-box, .pdetail-gallery'
+  );
+
+  if (imgContainers.length > 0) {
+    const modal = document.createElement('div');
+    modal.className = 'img-lightbox-modal';
+    modal.id = 'imgLightboxModal';
+    modal.innerHTML = `
+      <div class="img-lightbox-content">
+        <button type="button" class="img-lightbox-close" aria-label="Close preview">&times;</button>
+        <img src="" alt="Product Preview" id="imgLightboxTarget">
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    const modalImg = modal.querySelector('#imgLightboxTarget');
+    const closeBtn = modal.querySelector('.img-lightbox-close');
+
+    const closeModal = () => {
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
+    });
+
+    imgContainers.forEach((container) => {
+      const img = container.querySelector('img.pdetail-main-img') || container.querySelector('img');
+      if (!img) return;
+
+      if (getComputedStyle(container).position === 'static') {
+        container.style.position = 'relative';
+      }
+
+      const viewBtn = document.createElement('button');
+      viewBtn.type = 'button';
+      viewBtn.className = 'img-view-btn';
+      viewBtn.setAttribute('aria-label', 'View full image');
+      viewBtn.setAttribute('title', 'View Image');
+      viewBtn.innerHTML = '<i class="fa-solid fa-expand"></i>';
+
+      viewBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        modalImg.src = img.src;
+        modalImg.alt = img.alt || 'Product Preview';
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      });
+
+      container.appendChild(viewBtn);
+    });
+  }
 });
