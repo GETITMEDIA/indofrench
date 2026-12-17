@@ -627,7 +627,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const name = document.getElementById('firstName').value.trim();
         const mob = document.getElementById('mobile').value.trim();
         const prod = document.getElementById('chooseProduct').value;
-        alert(`Thank you, ${name}! 🎉\n\nYour enquiry for "${prod}" has been received.\nMobile: +91 ${mob}\n\nOur Indofrench sleep specialist will contact you within 24 hours.`);
+        const variantSummaryEl = document.getElementById('orderVariantSummary');
+        const variantInfo = variantSummaryEl && variantSummaryEl.value ? `\nOrder Details: ${variantSummaryEl.value}` : '';
+        alert(`Thank you, ${name}! 🎉\n\nYour enquiry for "${prod}" has been received.${variantInfo}\nMobile: +91 ${mob}\n\nOur Indofrench sleep specialist will contact you within 24 hours.`);
         enquiryForm.reset();
         document.querySelectorAll('#contactEnquiryForm .is-valid').forEach(el => el.classList.remove('is-valid'));
       } else {
@@ -1019,8 +1021,8 @@ document.addEventListener('DOMContentLoaded', () => {
   function applySiteAOSAttributes() {
     const setIfMissing = (el, anim, delay = 0) => {
       if (!el || el.hasAttribute('data-aos')) return;
-      // Never hide modals, sticky/fixed bars, or hero slides
-      if (el.closest('.modal-overlay, .header, .topbar-ticker, .whatsapp-float, .hero-slider')) return;
+      // Never hide modals, drawers, sticky/fixed bars, or hero slides
+      if (el.closest('.modal-overlay, .header, .topbar-ticker, .whatsapp-float, .hero-slider, .cart-drawer, .cart-drawer-backdrop, .shop-toast')) return;
       el.setAttribute('data-aos', anim);
       if (delay > 0) {
         // AOS 2.3.0 CSS supports delays in 50ms increments

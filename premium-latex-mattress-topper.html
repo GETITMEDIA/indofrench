@@ -40,7 +40,7 @@
     .spec-label { color: #64748b; font-weight: 600; }
     .spec-val { color: #1c407c; font-weight: 700; }
 
-    .pdetail-actions { display: flex; gap: 16px; margin-bottom: 36px; }
+    .pdetail-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
     .btn-buy-now { background-color: #1c7a01; color: #ffffff; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 1.05rem; padding: 14px 32px; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; transition: all 0.25s ease; box-shadow: 0 4px 14px rgba(28, 122, 1, 0.3); }
     .btn-buy-now:hover { background-color: #156201; color: #ffffff; transform: translateY(-2px); }
     .btn-enquire { background-color: #1c407c; color: #ffffff; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 1.05rem; padding: 14px 32px; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; transition: all 0.25s ease; }
@@ -60,10 +60,12 @@
   <div class="topbar-ticker" id="topbarTicker">
     <div class="topbar-marquee-track" id="topbarTrack">
       <div class="ticker-phrase">
-        $1100% Natural Latex Pincore Mattress | HARD &amp; SOFT Double Side Option | As Cool As Cotton</span>
+        <i class="fa-solid fa-bed"></i>
+        <span>100% Natural Latex Pincore Mattress | HARD &amp; SOFT Double Side Option | As Cool As Cotton</span>
       </div>
       <div class="ticker-phrase">
-        $1100% Natural Latex Pincore Mattress | HARD &amp; SOFT Double Side Option | As Cool As Cotton</span>
+        <i class="fa-solid fa-bed"></i>
+        <span>100% Natural Latex Pincore Mattress | HARD &amp; SOFT Double Side Option | As Cool As Cotton</span>
       </div>
     </div>
   </div>
@@ -134,15 +136,17 @@
   <!-- ================= PRODUCT DETAIL SECTION ================= -->
   <section class="pdetail-wrap">
     <div class="container">
-      <div class="pdetail-grid">
+      <nav class="pdetail-breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a> <span aria-hidden="true">/</span>
+        <a href="mattress-topper.html">Mattress Topper</a> <span aria-hidden="true">/</span>
+        <span>Premium Latex Mattress Topper</span>
+      </nav>
+      <div class="pdetail-grid" data-product-slug="premium-latex-mattress-topper">
 
         <!-- Product Gallery -->
         <div class="pdetail-gallery">
           <img src="assets/download_from_wix/2 (12).webp" alt="Premium Latex Mattress Topper" class="pdetail-main-img" id="mainImg">
-          <div class="pdetail-thumbs">
-            <img src="assets/download_from_wix/2 (12).webp" alt="Topper View 1" class="pdetail-thumb active" onclick="document.getElementById('mainImg').src=this.src">
-            <img src="assets/download_from_wix/ttp.webp" alt="Topper View 2" class="pdetail-thumb" onclick="document.getElementById('mainImg').src=this.src">
-          </div>
+          <div class="pdetail-thumbs" id="pdetailThumbs"></div>
         </div>
 
         <!-- Product Content -->
@@ -151,22 +155,71 @@
           <h1 class="pdetail-title">Premium Latex Mattress Topper</h1>
           
           <div class="pdetail-price-box">
-            <span class="pdetail-price">₹ 11,500/-</span>
-            <span class="pdetail-gst">(Inclusive of 18% GST)</span>
+            <span class="pdetail-price" id="productPrice">From ₹ 11,500/-</span>
+            <span class="pdetail-compare-price" id="productComparePrice" hidden></span>
+            <span class="pdetail-save-badge" id="productSaveBadge" hidden></span>
+            <span class="pdetail-gst" id="productGstNote">(Inclusive of 18% GST)</span>
           </div>
 
           <p class="pdetail-desc">
             The Premium Latex Mattress Topper delivers enhanced ergonomic alignment with high-density organic natural latex. Designed to add plush relief and durability over any mattress while keeping your sleeping posture perfectly supported.
           </p>
 
+          <!-- Size & Height Selector -->
+          <div class="pdetail-variant-box" id="sizeSelectorBox">
+            <div class="variant-section-header">
+              <span class="variant-section-title">Size</span>
+              <span class="variant-selected-pill" id="selectedSizeSummary">Select Length * Breath &amp; Height</span>
+            </div>
+            <div class="variant-select-grid">
+              <div class="variant-field">
+                <label for="selectLengthBreadth">Length * Breath <span class="required-star">*</span></label>
+                <select id="selectLengthBreadth" class="variant-select" aria-label="Select Length * Breath">
+                  <option value="">Select Length * Breath</option>
+                </select>
+              </div>
+              <div class="variant-field">
+                <label for="selectHeight">Height <span class="required-star">*</span></label>
+                <select id="selectHeight" class="variant-select" aria-label="Select Height">
+                  <option value="">Select Height</option>
+                </select>
+              </div>
+            </div>
+            <div class="variant-validation-msg" id="variantValidationMsg" role="alert" aria-live="polite"></div>
+          </div>
+
+          <div class="pdetail-qty-row">
+            <label for="productQtyInput" class="qty-label">Quantity</label>
+            <div class="qty-stepper" role="group" aria-label="Quantity selector">
+              <button type="button" class="qty-btn" id="qtyDecreaseBtn" aria-label="Decrease quantity"><i class="fa-solid fa-minus" aria-hidden="true"></i></button>
+              <input type="number" id="productQtyInput" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Product quantity">
+              <button type="button" class="qty-btn" id="qtyIncreaseBtn" aria-label="Increase quantity"><i class="fa-solid fa-plus" aria-hidden="true"></i></button>
+            </div>
+            <span class="stock-status-badge" id="productAvailabilityBadge"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> In Stock</span>
+          </div>
+
+          <div class="pdetail-actions">
+            <button type="button" class="btn-add-cart" id="addToCartBtn"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Add to Cart</button>
+            <button type="button" class="btn-buy-now" id="buyNowBtn">Buy Now <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></button>
+            <a href="contact-us.html" class="btn-enquire" id="enquireNowBtn">Enquire Now <i class="fa-solid fa-paper-plane" aria-hidden="true"></i></a>
+          </div>
+
           <div class="pdetail-specs-table">
             <div class="spec-row">
               <span class="spec-label">Product Code</span>
-              <span class="spec-val">IFLT-PMT-90022</span>
+              <span class="spec-val" id="specProductCode">IFLT-PMT-90022</span>
             </div>
             <div class="spec-row">
               <span class="spec-label">Category</span>
               <span class="spec-val">MATTRESS TOPPER</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">Length * Breath</span>
+              <span class="spec-val" id="specSelectedSize">Select Length * Breath</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">Height</span>
+              <span class="spec-val" id="specSelectedHeight">Select Height</span>
             </div>
             <div class="spec-row">
               <span class="spec-label">Material</span>
@@ -176,11 +229,6 @@
               <span class="spec-label">Thickness Options</span>
               <span class="spec-val">2 Inches / 3 Inches / 4 Inches</span>
             </div>
-          </div>
-
-          <div class="pdetail-actions">
-            <a href="contact-us.html" class="btn-buy-now">Buy Now <i class="fa-solid fa-cart-shopping"></i></a>
-            <a href="contact-us.html" class="btn-enquire">Enquire Now <i class="fa-solid fa-paper-plane"></i></a>
           </div>
 
           <div class="pdetail-highlights">
@@ -276,6 +324,8 @@
   </footer>
 
   <script src="https://unpkg.com/aos@2.3.0/dist/aos.js"></script>
+  <script src="js/products-data.js"></script>
+  <script src="js/shop.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

@@ -40,7 +40,7 @@
     .spec-label { color: #64748b; font-weight: 600; }
     .spec-val { color: #1c407c; font-weight: 700; }
 
-    .pdetail-actions { display: flex; gap: 16px; margin-bottom: 36px; }
+    .pdetail-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
     .btn-buy-now { background-color: #1c7a01; color: #ffffff; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 1.05rem; padding: 14px 32px; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; transition: all 0.25s ease; box-shadow: 0 4px 14px rgba(28, 122, 1, 0.3); }
     .btn-buy-now:hover { background-color: #156201; color: #ffffff; transform: translateY(-2px); }
     .btn-enquire { background-color: #1c407c; color: #ffffff; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 1.05rem; padding: 14px 32px; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; transition: all 0.25s ease; }
@@ -60,10 +60,12 @@
   <div class="topbar-ticker" id="topbarTicker">
     <div class="topbar-marquee-track" id="topbarTrack">
       <div class="ticker-phrase">
-        $1100% Natural Latex Pincore Mattress | HARD &amp; SOFT Double Side Option | As Cool As Cotton</span>
+        <i class="fa-solid fa-bed"></i>
+        <span>100% Natural Latex Pincore Mattress | HARD &amp; SOFT Double Side Option | As Cool As Cotton</span>
       </div>
       <div class="ticker-phrase">
-        $1100% Natural Latex Pincore Mattress | HARD &amp; SOFT Double Side Option | As Cool As Cotton</span>
+        <i class="fa-solid fa-bed"></i>
+        <span>100% Natural Latex Pincore Mattress | HARD &amp; SOFT Double Side Option | As Cool As Cotton</span>
       </div>
     </div>
   </div>
@@ -134,11 +136,17 @@
   <!-- ================= PRODUCT DETAIL SECTION ================= -->
   <section class="pdetail-wrap">
     <div class="container">
-      <div class="pdetail-grid">
+      <nav class="pdetail-breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a> <span aria-hidden="true">/</span>
+        <a href="mattresses.html">Mattresses</a> <span aria-hidden="true">/</span>
+        <span>Customizable Mattress</span>
+      </nav>
+      <div class="pdetail-grid" data-product-slug="customsize-mattress">
 
         <!-- Product Gallery -->
         <div class="pdetail-gallery">
           <img src="assets/matters/customiz_matters.png" alt="Customizable Natural Latex Mattress" class="pdetail-main-img" id="mainImg">
+          <div class="pdetail-thumbs" id="pdetailThumbs"></div>
         </div>
 
         <!-- Product Content -->
@@ -152,32 +160,80 @@
           <h1 class="pdetail-title">Customizable Mattress</h1>
           
           <div class="pdetail-price-box">
-            <span class="pdetail-price">Custom Quote</span>
-            <span class="pdetail-gst">(Based on dimensions & thickness)</span>
+            <span class="pdetail-price" id="productPrice">Custom Quote</span>
+            <span class="pdetail-compare-price" id="productComparePrice" hidden></span>
+            <span class="pdetail-save-badge" id="productSaveBadge" hidden></span>
+            <span class="pdetail-gst" id="productGstNote">(Based on dimensions &amp; thickness)</span>
           </div>
 
           <p class="pdetail-desc">
-            Have a unique bed frame, antique cots, round beds, or dual firmness requirements? Indofrench manufactures custom natural latex mattresses to your exact measurements, thickness (2", 4", 6", 8"+), and firmness preferences.
+            Indulge in the opulence of Regal Rest Grandeur, the epitome of luxurious comfort. This meticulously crafted mattress combines exquisite craftsmanship with superior materials to create an unrivaled sleep experience. With customized size availability, you can tailor the mattress to your exact measurements, thickness, and firmness preferences.
           </p>
+
+          <!-- Size & Height Selector -->
+          <div class="pdetail-variant-box" id="sizeSelectorBox">
+            <div class="variant-section-header">
+              <span class="variant-section-title">Size</span>
+              <span class="variant-selected-pill" id="selectedSizeSummary">Select Length * Breath &amp; Height</span>
+            </div>
+            <div class="variant-select-grid">
+              <div class="variant-field">
+                <label for="selectLengthBreadth">Length * Breath <span class="required-star">*</span></label>
+                <select id="selectLengthBreadth" class="variant-select" aria-label="Select Length * Breath">
+                  <option value="">Select Length * Breath</option>
+                </select>
+              </div>
+              <div class="variant-field">
+                <label for="selectHeight">Height <span class="required-star">*</span></label>
+                <select id="selectHeight" class="variant-select" aria-label="Select Height">
+                  <option value="">Select Height</option>
+                </select>
+              </div>
+            </div>
+            <div class="variant-custom-wrap" id="customDimensionWrap" hidden>
+              <label for="customDimensionInput">Custom Length * Breath (in inches) <span class="required-star">*</span></label>
+              <input type="text" id="customDimensionInput" class="variant-input" placeholder="e.g. 80 x 66" aria-label="Enter custom Length * Breath dimensions">
+            </div>
+            <div class="variant-validation-msg" id="variantValidationMsg" role="alert" aria-live="polite"></div>
+          </div>
+
+          <div class="pdetail-qty-row">
+            <label for="productQtyInput" class="qty-label">Quantity</label>
+            <div class="qty-stepper" role="group" aria-label="Quantity selector">
+              <button type="button" class="qty-btn" id="qtyDecreaseBtn" aria-label="Decrease quantity"><i class="fa-solid fa-minus" aria-hidden="true"></i></button>
+              <input type="number" id="productQtyInput" class="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Product quantity">
+              <button type="button" class="qty-btn" id="qtyIncreaseBtn" aria-label="Increase quantity"><i class="fa-solid fa-plus" aria-hidden="true"></i></button>
+            </div>
+            <span class="stock-status-badge" id="productAvailabilityBadge"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Made to Order</span>
+          </div>
+
+          <div class="pdetail-actions">
+            <button type="button" class="btn-add-cart" id="addToCartBtn"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Add to Cart</button>
+            <button type="button" class="btn-buy-now" id="buyNowBtn">Request Custom Quote <i class="fa-solid fa-calculator" aria-hidden="true"></i></button>
+            <a href="contact-us.html" class="btn-enquire" id="enquireNowBtn">Speak to Expert <i class="fa-solid fa-headset" aria-hidden="true"></i></a>
+          </div>
 
           <div class="pdetail-specs-table">
             <div class="spec-row">
               <span class="spec-label">Product Code</span>
-              <span class="spec-val">IFLM-CS-CUSTOM</span>
+              <span class="spec-val" id="specProductCode">IFLM-CS-CUSTOM</span>
             </div>
             <div class="spec-row">
               <span class="spec-label">Category</span>
               <span class="spec-val">MATTRESS</span>
             </div>
             <div class="spec-row">
-              <span class="spec-label">Customization</span>
-              <span class="spec-val">Dimensions, Density, Thickness & Cover</span>
+              <span class="spec-label">Length * Breath</span>
+              <span class="spec-val" id="specSelectedSize">Select Length * Breath</span>
             </div>
-          </div>
-
-          <div class="pdetail-actions">
-            <a href="contact-us.html" class="btn-buy-now">Request Custom Quote <i class="fa-solid fa-calculator"></i></a>
-            <a href="contact-us.html" class="btn-enquire">Speak to Expert <i class="fa-solid fa-headset"></i></a>
+            <div class="spec-row">
+              <span class="spec-label">Height</span>
+              <span class="spec-val" id="specSelectedHeight">Select Height</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">Customization</span>
+              <span class="spec-val">Dimensions, Density, Thickness &amp; Cover</span>
+            </div>
           </div>
 
           <div class="pdetail-highlights">
@@ -273,6 +329,8 @@
   </footer>
 
   <script src="https://unpkg.com/aos@2.3.0/dist/aos.js"></script>
+  <script src="js/products-data.js"></script>
+  <script src="js/shop.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
