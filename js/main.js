@@ -18,17 +18,40 @@ document.addEventListener('DOMContentLoaded', () => {
       navMenu.appendChild(locateBtn);
     }
 
-    hamburgerBtn.addEventListener('click', () => {
+    hamburgerBtn.setAttribute('aria-expanded', 'false');
+
+    hamburgerBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
       navMenu.classList.toggle('open');
       const isOpen = navMenu.classList.contains('open');
-      hamburgerBtn.setAttribute('aria-expanded', isOpen);
+      hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
+      hamburgerBtn.classList.toggle('is-open', isOpen);
     });
 
     // Close when clicking nav links
     navMenu.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         navMenu.classList.remove('open');
+        hamburgerBtn.setAttribute('aria-expanded', 'false');
+        hamburgerBtn.classList.remove('is-open');
       });
+    });
+
+    // Close when clicking outside the header or pressing Escape
+    document.addEventListener('click', (e) => {
+      if (navMenu.classList.contains('open') && !e.target.closest('.header')) {
+        navMenu.classList.remove('open');
+        hamburgerBtn.setAttribute('aria-expanded', 'false');
+        hamburgerBtn.classList.remove('is-open');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navMenu.classList.contains('open')) {
+        navMenu.classList.remove('open');
+        hamburgerBtn.setAttribute('aria-expanded', 'false');
+        hamburgerBtn.classList.remove('is-open');
+      }
     });
   }
 
@@ -774,7 +797,16 @@ document.addEventListener('DOMContentLoaded', () => {
         currentSlide = index;
 
         slides.forEach((slide, i) => {
-          slide.classList.toggle('active', i === currentSlide);
+          const isActive = i === currentSlide;
+          slide.classList.toggle('active', isActive);
+          const aosBox = slide.querySelector('[data-aos]');
+          if (aosBox) {
+            aosBox.classList.remove('aos-animate');
+            if (isActive) {
+              void aosBox.offsetWidth;
+              aosBox.classList.add('aos-animate');
+            }
+          }
         });
 
         dots.forEach((dot, i) => {
@@ -1031,23 +1063,31 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     };
 
-    // Hero / Banner text blocks across inner pages
-    const heroSelectors = [
-      '.about-hero .container > *',
-      '.adv-hero-banner .container > *',
-      '.contact-hero-banner .container > *',
-      '.dealer-hero-banner .container > *',
-      '.dealers-hero-wrap .container > *',
-      '.faqs-hero-banner .container > *',
-      '.cushion-hero-section .container > *',
-      '.mattress-hero-section .container > *',
-      '.pillow-hero-section .container > *',
-      '.cat-hero .container > *',
-      '.page-hero .container > *',
-      '.popular-products-heading'
+    // Hero / Banner text blocks across ALL inner pages (flip-left, ease-out-cubic, 2000ms)
+    const heroContainers = [
+      '.about-hero .container',
+      '.adv-hero-banner .container',
+      '.contact-hero-banner .container',
+      '.dealer-hero-banner .container',
+      '.dealers-hero-banner .container',
+      '.dealers-hero-wrap .container',
+      '.faqs-hero-banner .container',
+      '.cushion-hero-section .container',
+      '.mattress-hero-section .container',
+      '.pillow-hero-section .container',
+      '.cat-hero .container',
+      '.page-hero .container',
+      '.cart-hero .container',
+      '.city-detail-hero .container',
+      '.popular-products-heading',
+      '.guarantee-header'
     ];
-    document.querySelectorAll(heroSelectors.join(', ')).forEach((el, idx) => {
-      setIfMissing(el, idx % 2 === 0 ? 'fade-down' : 'fade-up', Math.min(idx * 100, 300));
+    document.querySelectorAll(heroContainers.join(', ')).forEach((el) => {
+      if (!el.hasAttribute('data-aos')) {
+        el.setAttribute('data-aos', 'flip-left');
+        el.setAttribute('data-aos-easing', 'ease-out-cubic');
+        el.setAttribute('data-aos-duration', '2000');
+      }
     });
 
     // Section Headers & Top Banners
@@ -1157,6 +1197,10 @@ document.addEventListener('DOMContentLoaded', () => {
       '.faq-item-card',
       '.faq-help-cta-card',
       '.state-header-wrap',
+      '.city-intro-section .container',
+      '.city-dealers-section .container',
+      '.cart-layout',
+      '.pdetail-specs',
       '.blog-article-wrapper > *',
       '.map-section-wrap iframe'
     ];
@@ -1170,6 +1214,14 @@ document.addEventListener('DOMContentLoaded', () => {
         setIfMissing(el, 'fade-up', 0);
       }
     });
+
+    // Universal fallback: ensure EVERY section across all pages has a fade-up animation
+    document.querySelectorAll('section, main > .container').forEach((sec) => {
+      if (sec.classList.contains('hero-section')) return;
+      if (sec.hasAttribute('data-aos') || sec.querySelector('[data-aos]')) return;
+      const target = sec.querySelector(':scope > .container') || sec;
+      setIfMissing(target, 'fade-up', 0);
+    });
   }
 
   applySiteAOSAttributes();
@@ -1179,7 +1231,10 @@ document.addEventListener('DOMContentLoaded', () => {
       duration: 750,
       easing: 'ease-out-cubic',
       once: true,
-      offset: 60
+      offset: 60,
+      disable: function () {
+        return window.innerWidth < 768;
+      }
     });
   }
 
@@ -1334,5 +1389,63 @@ document.addEventListener('DOMContentLoaded', () => {
 
       container.appendChild(viewBtn);
     });
+  }
+
+  // Animated Counter Section (Scroll-triggered count-up)
+  const counterNumbers = document.querySelectorAll('.stat-counter-num[data-target]');
+  if (counterNumbers.length > 0) {
+    const animateCounter = (el) => {
+      const target = parseInt(el.getAttribute('data-target'), 10);
+      if (isNaN(target)) return;
+      const duration = 1600;
+      const startTime = performance.now();
+
+      const update = (now) => {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        // Ease-out cubic
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(eased * target);
+        el.textContent = current.toLocaleString('en-IN');
+        if (progress < 1) {
+          requestAnimationFrame(update);
+        } else {
+          el.textContent = target.toLocaleString('en-IN');
+        }
+      };
+
+      requestAnimationFrame(update);
+    };
+
+    if ('IntersectionObserver' in window) {
+      const counterObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              animateCounter(entry.target);
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.3 }
+      );
+
+      counterNumbers.forEach((num) => counterObserver.observe(num));
+    } else {
+      counterNumbers.forEach((num) => animateCounter(num));
+    }
+  }
+
+  // Dynamic Footer Bottom Bar (Copyright + Credit Link on all pages)
+  const footerContainer = document.querySelector('footer.footer .container');
+  if (footerContainer && !footerContainer.querySelector('.footer-bottom-bar')) {
+    const currentYear = new Date().getFullYear();
+    const bottomBar = document.createElement('div');
+    bottomBar.className = 'footer-bottom-bar';
+    bottomBar.innerHTML = `
+      <p class="footer-copyright">&copy; ${currentYear} INDOFRENCH. All Rights Reserved.</p>
+      <p class="footer-credit">Proudly created with <a href="https://www.getitmediasolutions.com/" target="_blank" rel="noopener noreferrer" class="footer-credit-link">Getit Media Solutions</a></p>
+    `;
+    footerContainer.appendChild(bottomBar);
   }
 });

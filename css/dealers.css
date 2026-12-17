@@ -716,6 +716,7 @@
 .dealer-store-media {
   position: relative;
   width: 100%;
+  height: 190px;
   min-height: 174px;
   border-radius: 12px;
   overflow: hidden;
@@ -1240,10 +1241,59 @@
 /* ===================================================================
    RESPONSIVE BREAKPOINTS
    =================================================================== */
+@media (max-width: 1180px) {
+  .dealer-locator-main {
+    margin: 38px auto 72px;
+  }
+
+  .dealer-grid-4 {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .city-detail-hero h1 {
+    font-size: clamp(2.15rem, 3.8vw, 3rem);
+  }
+
+  .city-comfort-item {
+    padding: 26px 10px 20px;
+  }
+}
+
 @media (max-width: 991px) {
   .dealer-grid-4 {
     grid-template-columns: repeat(2, 1fr);
     gap: 20px;
+  }
+
+  .dealer-state-header {
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  .dealer-search-wrap {
+    position: static;
+    transform: none;
+    width: 100%;
+    max-width: 340px;
+    box-sizing: border-box;
+  }
+
+  .city-detail-hero {
+    min-height: 205px;
+    padding: 38px 20px;
+  }
+
+  .city-detail-hero h1 {
+    font-size: clamp(1.95rem, 4.4vw, 2.55rem);
+  }
+
+  .city-intro-heading,
+  .city-why-title,
+  .city-products-header h2,
+  .city-comfort-header h2 {
+    font-size: clamp(1.55rem, 3vw, 1.9rem);
   }
 
   .city-intro-container {
@@ -1269,10 +1319,12 @@
 
   .city-why-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
   }
 
   .city-products-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
   }
 
   .city-comfort-grid {
@@ -1282,54 +1334,84 @@
 
 @media (max-width: 767px) {
   .dealers-hero-banner {
-    min-height: 190px;
-    padding: 44px 16px 46px;
+    min-height: 175px;
+    padding: 38px 16px 42px;
+  }
+
+  .dealers-hero-eyebrow {
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+  }
+
+  .dealers-hero-banner h1 {
+    font-size: clamp(1.62rem, 6.4vw, 2rem);
+    line-height: 1.2;
   }
 
   .dealer-locator-main {
-    margin: 32px auto 64px;
+    margin: 28px auto 56px;
     padding: 0 16px;
   }
 
-  .dealer-state-header {
-    flex-direction: column;
-    gap: 14px;
-    margin-bottom: 22px;
+  .dealer-state-section {
+    margin-bottom: 38px;
+  }
+
+  .dealer-state-title {
+    font-size: clamp(1.32rem, 5.2vw, 1.56rem);
   }
 
   .dealer-search-wrap {
-    position: static;
-    transform: none;
-    width: 100%;
-    max-width: 340px;
-    box-sizing: border-box;
+    height: 46px;
+  }
+
+  .dealer-search-input {
+    font-size: 16px;
   }
 
   .dealer-grid-4 {
-    gap: 14px;
+    gap: 16px;
   }
 
   .dealer-grid-2 {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 16px;
   }
 
   .dealer-grid-4 .dealer-city-thumb {
-    height: 158px;
+    height: 164px;
   }
 
   .dealer-grid-2 .dealer-city-thumb,
   .dealer-grid-1 .dealer-city-thumb {
-    height: 215px;
+    height: 205px;
+  }
+
+  .dealer-city-bar,
+  .dealer-grid-2 .dealer-city-bar,
+  .dealer-grid-1 .dealer-city-bar {
+    font-size: 0.94rem;
+    padding: 11px 14px;
   }
 
   .city-detail-hero {
-    min-height: 190px;
-    padding: 36px 16px;
+    min-height: 170px;
+    padding: 32px 16px;
   }
 
   .city-detail-hero::before {
-    background: linear-gradient(90deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.35) 60%, rgba(255, 255, 255, 0.1) 100%);
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.50) 62%, rgba(255, 255, 255, 0.16) 100%);
+  }
+
+  .city-breadcrumb {
+    font-size: 0.8rem;
+    padding: 4px 12px;
+    margin-bottom: 10px;
+  }
+
+  .city-detail-hero h1 {
+    font-size: clamp(1.65rem, 6.8vw, 2.05rem);
+    line-height: 1.15;
   }
 
   .city-intro-section,
@@ -1337,7 +1419,35 @@
   .city-why-section,
   .city-products-section,
   .city-comfort-section {
-    padding: 40px 16px;
+    padding: 36px 16px;
+  }
+
+  .city-intro-heading,
+  .city-why-title,
+  .city-products-header h2,
+  .city-comfort-header h2 {
+    font-size: clamp(1.32rem, 5.2vw, 1.56rem);
+    line-height: 1.26;
+  }
+
+  .city-why-title {
+    margin-bottom: 22px;
+  }
+
+  .city-intro-subtitle,
+  .city-comfort-eyebrow {
+    font-size: 0.98rem;
+  }
+
+  .city-intro-desc {
+    font-size: 0.94rem;
+    line-height: 1.65;
+    margin-bottom: 22px;
+  }
+
+  .city-dealers-heading {
+    font-size: 1.2rem;
+    margin-bottom: 16px;
   }
 
   .city-intro-photo {
@@ -1345,7 +1455,22 @@
   }
 
   .city-intro-photo.photo-stagger {
-    margin-top: 32px;
+    margin-top: 24px;
+  }
+
+  .city-intro-actions {
+    display: flex;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .btn-city-primary,
+  .btn-city-secondary {
+    min-height: 44px;
+    padding: 10px 18px;
+    font-size: 0.92rem;
+    justify-content: center;
+    flex: 1 1 140px;
   }
 
   .dealer-store-card {
@@ -1354,44 +1479,209 @@
   }
 
   .dealer-store-media {
-    min-height: 190px;
-    max-height: 210px;
+    min-height: 180px;
+    max-height: 205px;
+  }
+
+  .dealer-store-body {
+    padding: 16px;
+  }
+
+  .dealer-store-name {
+    font-size: 1.04rem;
+  }
+
+  .dealer-store-address {
+    font-size: 0.88rem;
+  }
+
+  .btn-dealer-directions,
+  .btn-dealer-website,
+  .dealer-phone-btn {
+    min-height: 44px;
+    padding: 10px 14px;
+    font-size: 0.88rem;
+  }
+
+  .dealer-empty-reset-btn {
+    min-height: 44px;
+    padding: 10px 20px;
+    font-size: 0.92rem;
+  }
+
+  .city-why-card {
+    padding: 24px 16px 20px;
+  }
+
+  .city-why-card img {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 12px;
+  }
+
+  .city-why-card h3 {
+    font-size: 0.98rem;
+  }
+
+  .city-products-header {
+    margin-bottom: 28px;
   }
 
   .city-products-grid {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 24px;
   }
 
   .city-product-arch {
-    height: 300px;
+    height: 270px;
+    border-radius: 100px 100px 16px 16px;
+  }
+
+  .city-product-overlay-box {
+    width: 92%;
+    margin-top: -64px;
+    padding: 18px 18px 14px;
+  }
+
+  .city-product-overlay-box h3 {
+    font-size: 1.2rem;
+  }
+
+  .city-product-overlay-box p {
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+  }
+
+  .btn-product-shop {
+    min-height: 44px;
+    padding: 8px 4px;
+    font-size: 0.92rem;
   }
 
   .city-comfort-navy-box {
-    padding: 22px 16px;
+    padding: 20px 14px;
   }
 
   .city-comfort-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
+    gap: 12px;
+  }
+
+  .city-comfort-grid > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    max-width: 240px;
+    width: 100%;
+    justify-self: center;
   }
 
   .city-comfort-item {
-    border-radius: 48px 48px 12px 12px;
-    padding: 24px 10px 18px;
+    border-radius: 44px 44px 12px 12px;
+    padding: 22px 10px 16px;
+  }
+
+  .city-comfort-item img {
+    width: 52px;
+    height: 52px;
+    margin-bottom: 12px;
+  }
+
+  .city-comfort-item span {
+    font-size: 0.85rem;
+  }
+
+  .city-nearby-section {
+    padding: 32px 16px;
+  }
+
+  .city-nearby-container h3 {
+    font-size: 1.12rem;
+  }
+
+  .city-nearby-pill {
+    min-height: 40px;
+    padding: 8px 14px;
+    font-size: 0.84rem;
   }
 }
 
-@media (max-width: 460px) {
+@media (max-width: 480px) {
   .dealer-grid-4 {
     grid-template-columns: 1fr;
   }
 
   .dealer-grid-4 .dealer-city-thumb {
-    height: 210px;
+    height: 200px;
+  }
+
+  .city-why-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .city-why-card {
+    padding: 20px 12px 16px;
+  }
+
+  .city-why-card img {
+    width: 56px;
+    height: 56px;
+  }
+
+  .city-why-card h3 {
+    font-size: 0.92rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .dealers-hero-banner h1,
+  .city-detail-hero h1 {
+    font-size: clamp(1.48rem, 7vw, 1.68rem);
+  }
+
+  .dealer-state-title,
+  .city-intro-heading,
+  .city-why-title,
+  .city-products-header h2,
+  .city-comfort-header h2 {
+    font-size: clamp(1.22rem, 5.4vw, 1.38rem);
+  }
+
+  .city-intro-actions {
+    flex-direction: column;
+  }
+
+  .btn-city-primary,
+  .btn-city-secondary {
+    width: 100%;
+    flex: none;
+    font-size: 0.88rem;
+  }
+
+  .dealer-store-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-dealer-directions,
+  .btn-dealer-website,
+  .dealer-phone-btn {
+    width: 100%;
+    flex: none;
+    font-size: 0.86rem;
   }
 
   .city-why-grid {
     grid-template-columns: 1fr;
+  }
+
+  .city-product-arch {
+    height: 230px;
+    border-radius: 80px 80px 14px 14px;
+  }
+
+  .city-product-overlay-box {
+    width: 94%;
+    margin-top: -52px;
+    padding: 16px 14px 12px;
   }
 }

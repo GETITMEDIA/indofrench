@@ -1,21 +1,38 @@
 /* ===================================================================
-   INDOFRENCH — PAGE-LEVEL RESPONSIVE OVERRIDES
-   Linked on every page AFTER the page's inline <style> block, so rules
-   here win over page-specific CSS at equal specificity.
-   (Shared components are handled in styles.css "GLOBAL RESPONSIVE LAYER".)
+   INDOFRENCH — MASTER SITE-WIDE RESPONSIVE OVERRIDES
+   Linked LAST on every page (after styles.css, dealers.css, and page
+   inline <style> blocks), ensuring consistent, proportionate typography,
+   button sizing, navigation, and layouts across all screen sizes.
 
-   Large Tablet  769–1024px : 2-column grids
-   Small Tablet  481–768px  : 1 column
-   Mobile        320–480px  : 1 column, tighter spacing
+   Breakpoints:
+   - Desktop        >= 1280px (1280, 1366, 1440, 1920)
+   - Large Tablet   1025px – 1200px (incl. 1180)
+   - Tablet         768px – 1024px (768, 820, 1024)
+   - Small Tablet   481px – 767px
+   - Mobile         361px – 480px (375, 390, 414, 430)
+   - Narrow Mobile  <= 360px (320, 360)
    =================================================================== */
 
-/* ---------- All sizes: overflow safety ---------- */
+/* ---------- All sizes: overflow & box safety ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
 .pdetail-grid > *,
 .contact-grid-container > *,
 .dealer-grid-container > *,
 .adv-top-grid > *,
 .feature-row-card > *,
-.form-row-2 > * {
+.form-row-2 > *,
+.testimonials-grid > *,
+.benefits-grid > *,
+.process-contact-grid > *,
+.about-grid > *,
+.about-unlock-grid > *,
+.about-why-grid > *,
+.about-manufacture-grid > *,
+.about-qa-block > *,
+.cart-page-layout > * {
   min-width: 0;
 }
 
@@ -33,10 +50,248 @@
 }
 
 .spec-row { gap: 12px; }
-
-/* Footer contact rows are flex: restore the collapsed label/link space */
-.footer-office-col .footer-contact-item { column-gap: 6px; }
 .spec-val { text-align: right; }
+
+/* ===================================================================
+   GLOBAL TEXT JUSTIFICATION, COMPACT TYPOGRAPHY, BUTTONS & SPACING
+   =================================================================== */
+
+/* Clean justified alignment for ALL paragraph / body copy site-wide */
+section p,
+main p,
+article p,
+.hero-main-desc,
+.faq-item-body,
+.blog-article-content,
+.about-vision-list li,
+.highlight-list li,
+.pdetail-add-list li,
+.section-subtitle {
+  text-align: justify !important;
+  text-justify: inter-word;
+}
+
+/* Keep short 1-line UI badges, stats, and footer copyright cleanly aligned */
+.footer-bottom-bar p,
+.testimonial-client-badge p,
+.stat-counter-sub,
+.flyer-pillar-card p,
+.flyer-benefit-box p,
+.locate-city-card p,
+.topbar-ticker p {
+  text-align: center !important;
+}
+
+.btn-enquire-pill {
+  padding: 10px 28px !important;
+  font-size: 0.92rem !important;
+}
+.btn-know-more-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background-color: #1c407c !important;
+  color: #ffffff !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 0.92rem !important;
+  font-weight: 700 !important;
+  padding: 10px 26px !important;
+  border-radius: 9999px !important;
+  text-decoration: none !important;
+  box-shadow: 0 4px 12px rgba(28, 64, 124, 0.25) !important;
+  transition: all 0.25s ease !important;
+}
+.btn-know-more-pill:hover {
+  background-color: #153466 !important;
+  transform: translateY(-2px) !important;
+  color: #ffffff !important;
+}
+
+/* Balanced Desktop Section Spacing (eliminates excessive vertical gaps) */
+.flyer-highlights-section { padding: 44px 0 !important; }
+.video-showcase-section { padding: 36px 0 28px !important; }
+.why-choose-section { padding: 52px 0 !important; }
+.benefits-section { padding: 52px 0 !important; }
+.stats-counter-section { padding: 38px 0 !important; }
+.popular-products-section { padding: 54px 0 !important; }
+.testimonials-section { padding: 54px 0 !important; }
+.blog-section { padding: 50px 0 !important; }
+.store-locator-section,
+.locate-section { padding: 50px 0 !important; }
+.process-contact-section { padding: 52px 0 !important; }
+.faq-section { padding: 52px 0 !important; }
+.about-section { padding: 50px 0 !important; }
+.trust-brand-section { padding: 44px 0 !important; }
+.guarantee-section { padding: 40px 0 !important; }
+.products-page-wrap { padding: 40px 0 60px !important; }
+.footer { padding-top: 48px !important; }
+.why-header-box { margin-bottom: 28px !important; }
+.popular-header { margin-bottom: 28px !important; }
+.locate-top-header { margin-bottom: 28px !important; }
+.good-mattress-points { margin-bottom: 24px !important; gap: 12px 18px !important; }
+.good-mattress-desc { margin-bottom: 20px !important; }
+
+/* Footer contact rows & disclaimer readability (all sizes >= 13px) */
+.footer-office-col .footer-contact-item { column-gap: 6px; }
+.footer-office-col p {
+  font-size: max(0.82rem, 13px);
+}
+.footer-office-col > p:last-of-type {
+  font-size: 0.82rem !important;
+  line-height: 1.5 !important;
+}
+
+/* Dynamic Footer Bottom Bar */
+.footer-bottom-bar {
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.88rem;
+  color: #475569;
+}
+.footer-bottom-bar p {
+  margin: 0;
+  line-height: 1.5;
+}
+.footer-credit-link {
+  color: #1c407c;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.footer-credit-link:hover {
+  color: #1c7a01;
+  text-decoration: underline;
+}
+
+/* Popular Products Page (products.html) — Clean Full-Bleed 4:3 Stacked Cards
+   so every image fills its container edge-to-edge with no white gaps & clear text below */
+.popular-products-grid {
+  max-width: 960px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+.popular-prod-card {
+  height: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  border-radius: 20px !important;
+  overflow: hidden !important;
+  background: #002b73 !important;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12) !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+.popular-prod-card:hover {
+  transform: translateY(-6px) !important;
+  box-shadow: 0 18px 40px rgba(0, 43, 115, 0.2) !important;
+}
+.popular-prod-card .card-img-holder {
+  position: relative !important;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 4 / 3 !important;
+  flex-shrink: 0 !important;
+  overflow: hidden !important;
+  background: #f8fafc !important;
+  padding: 0 !important;
+}
+.popular-prod-card .card-img-holder a {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+}
+.popular-prod-card .card-img-holder img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  display: block !important;
+  transition: transform 0.45s ease !important;
+}
+.popular-prod-card:hover .card-img-holder img {
+  transform: scale(1.04) !important;
+}
+.popular-prod-card .card-overlay-box,
+.popular-prod-card .box-pos-left,
+.popular-prod-card .box-pos-right {
+  position: static !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  border-radius: 0 !important;
+  padding: 22px 26px 20px !important;
+  background: linear-gradient(135deg, #002b73 0%, #1c407c 100%) !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+.popular-prod-card .card-box-title {
+  font-size: 1.45rem !important;
+  margin-bottom: 8px !important;
+  color: #ffffff !important;
+}
+.popular-prod-card .card-box-desc {
+  font-size: 0.94rem !important;
+  line-height: 1.55 !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  margin-bottom: 16px !important;
+  flex: 1 !important;
+}
+.popular-prod-card .card-box-action {
+  display: flex !important;
+  justify-content: flex-end !important;
+  margin-top: auto !important;
+}
+.popular-prod-card .card-shop-now-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 9px 18px !important;
+  min-height: 40px !important;
+  background: #1c7a01 !important;
+  border-radius: 8px !important;
+  color: #ffffff !important;
+  font-size: 0.92rem !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  transition: background-color 0.2s ease, transform 0.2s ease !important;
+}
+.popular-prod-card .card-shop-now-btn:hover {
+  background: #156201 !important;
+  color: #ffffff !important;
+  transform: translateX(3px) !important;
+}
+@media (max-width: 1024px) {
+  .popular-prod-card .card-overlay-box,
+  .popular-prod-card .box-pos-left,
+  .popular-prod-card .box-pos-right {
+    padding: 18px 20px 18px !important;
+  }
+}
+@media (max-width: 767px) {
+  .footer-bottom-bar {
+    margin-top: 28px;
+    padding-top: 18px;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+    font-size: 0.84rem;
+  }
+}
 
 /* ===================================================================
    MOBILE / TABLET NAV DRAWER (< 992px)
@@ -44,6 +299,15 @@
    the header-scoped selectors below out-rank that on every page.
    =================================================================== */
 @media (max-width: 991px) {
+  .header .header-inner {
+    height: 70px !important;
+    padding: 0 20px !important;
+  }
+
+  .header .header-logo-img {
+    height: 46px !important;
+  }
+
   .header .nav-menu {
     display: none !important;
     position: absolute !important;
@@ -56,20 +320,43 @@
     flex-direction: column !important;
     align-items: stretch !important;
     background: #ffffff !important;
-    padding: 10px 20px 20px !important;
+    padding: 12px 20px 22px !important;
     gap: 0 !important;
     box-shadow: 0 16px 36px rgba(0, 0, 0, 0.18) !important;
     border-bottom: 3px solid #002b73 !important;
     z-index: 1000 !important;
   }
   .header .nav-menu.open { display: flex !important; }
-  .header .hamburger-btn { display: flex !important; }
+  .header .hamburger-btn {
+    display: flex !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 8px !important;
+  }
+  .header .hamburger-btn span {
+    transition: transform 0.22s ease, opacity 0.22s ease;
+  }
+  .header .hamburger-btn.is-open span:nth-child(1) {
+    transform: translateY(7.5px) rotate(45deg);
+  }
+  .header .hamburger-btn.is-open span:nth-child(2) {
+    opacity: 0;
+  }
+  .header .hamburger-btn.is-open span:nth-child(3) {
+    transform: translateY(-7.5px) rotate(-45deg);
+  }
 
   .header .nav-menu > .nav-link,
   .header .nav-item-dropdown > .nav-link {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
     width: 100% !important;
+    min-height: 44px !important;
     padding: 10px 0 !important;
-    font-size: 1rem !important;
+    font-size: 0.98rem !important;
     font-weight: 700 !important;
     color: #1c407c !important;
     border-bottom: 1px solid #f1f5f9 !important;
@@ -86,22 +373,23 @@
     border: none !important;
     min-width: 0 !important;
     width: 100% !important;
-    padding: 4px 0 6px 14px !important;
+    padding: 4px 0 8px 14px !important;
     background: transparent !important;
   }
 
   .header .dropdown-link {
     display: flex !important;
     align-items: center !important;
-    min-height: 32px !important;
-    padding: 5px 10px !important;
-    font-size: 0.88rem !important;
+    min-height: 40px !important;
+    padding: 7px 12px !important;
+    font-size: 0.9rem !important;
     color: #475569 !important;
     white-space: normal !important;
     border-bottom: none !important;
+    border-radius: 6px !important;
   }
-  
-  /* Hide top header action buttons on Mobile view (moved inside drawer) */
+
+  /* Hide top header action buttons on Mobile/Tablet drawer range (moved inside drawer) */
   .header-actions .btn-locate-store,
   .header-actions .btn-contact-header,
   .header .btn-locate-store,
@@ -122,11 +410,12 @@
   color: #ffffff !important;
   font-family: 'Plus Jakarta Sans', sans-serif !important;
   font-weight: 700 !important;
-  font-size: 0.95rem !important;
-  padding: 12px 20px !important;
+  font-size: 0.94rem !important;
+  min-height: 46px !important;
+  padding: 11px 20px !important;
   border-radius: 8px !important;
   text-decoration: none !important;
-  margin: 14px 0 8px 0 !important;
+  margin: 14px 0 6px 0 !important;
   width: 100% !important;
   box-shadow: 0 4px 12px rgba(0, 43, 115, 0.2) !important;
   text-align: center !important;
@@ -166,21 +455,67 @@
   }
 }
 
+/* ===================================================================
+   LARGE TABLET / SMALL LAPTOP (992px – 1200px, incl. 1024 & 1180)
+   =================================================================== */
 @media (min-width: 992px) and (max-width: 1200px) {
+  .header .header-inner {
+    height: 76px !important;
+    padding: 0 20px !important;
+  }
+  .header .header-logo-img {
+    height: 46px !important;
+  }
   .header .nav-menu {
-    gap: 16px !important;
+    gap: 18px !important;
   }
   .header .nav-link {
-    font-size: 0.88rem !important;
+    font-size: 0.9rem !important;
+    white-space: nowrap !important;
   }
   .header .btn-locate-store {
-    padding: 8px 14px !important;
-    font-size: 0.82rem !important;
+    padding: 9px 16px !important;
+    font-size: 0.84rem !important;
+    min-height: 40px !important;
+  }
+
+  /* Balanced typography & button proportions at 1024-1180px */
+  .contact-hero-title,
+  .dealer-hero-title,
+  .faqs-hero-title,
+  .adv-hero-title,
+  .mattress-hero-title,
+  .pillow-hero-title,
+  .cushion-hero-title,
+  .cat-hero-title,
+  .page-hero-title,
+  .cart-hero h1 {
+    font-size: clamp(2.15rem, 3.2vw, 2.6rem) !important;
+  }
+
+  .pdetail-title {
+    font-size: clamp(1.9rem, 2.8vw, 2.35rem);
+  }
+
+  .pdetail-why-row {
+    grid-template-columns: 270px 1fr;
+    gap: 24px;
+  }
+
+  .flyer-top-banner {
+    padding: 20px 24px;
+  }
+  .flyer-benefits-strip > :last-child:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+    max-width: 320px;
+    width: 100%;
+    justify-self: center;
+    border-bottom: none;
   }
 }
 
 /* ===================================================================
-   LARGE TABLET (768px – 1024px)
+   TABLET (768px – 1024px: 768, 820, 1024)
    =================================================================== */
 @media (min-width: 768px) and (max-width: 1024px) {
 
@@ -228,29 +563,117 @@
   .dealer-left-card,
   .adv-content-card { padding: 28px 24px; }
   .contact-form-card,
-  .dealer-form-card { padding: 32px 24px; }
+  .dealer-form-card { padding: 30px 24px; }
   .feature-row-card { padding: 24px; }
 
   .pdetail-main-img { height: 320px; object-fit: contain; }
-  .pdetail-title { font-size: 2rem; }
+  .pdetail-title { font-size: clamp(1.85rem, 3vw, 2.2rem); line-height: 1.22; }
+  .pdetail-price { font-size: 1.9rem; }
+  .pdetail-actions { gap: 10px; }
   .pdetail-actions > a,
-  .pdetail-actions > button { flex: 1 1 auto; justify-content: center; }
+  .pdetail-actions > button {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-height: 44px;
+    padding: 11px 18px;
+    font-size: 0.94rem;
+  }
+  .pdetail-tab-btn {
+    padding: 14px 18px;
+    font-size: 0.98rem;
+  }
+  .pdetail-why-text h3 { font-size: 1.3rem; }
+
+  .cart-hero { padding: 44px 16px 40px; }
+  .cart-hero h1 { font-size: clamp(1.95rem, 3.2vw, 2.3rem); }
   .cart-page-layout { grid-template-columns: 1fr; }
   .cart-page-summary { position: static; }
 
+  /* Tablet Typography Scale */
   .contact-hero-title,
   .dealer-hero-title,
   .faqs-hero-title,
-  .adv-hero-title { font-size: 2.3rem !important; }
+  .adv-hero-title,
+  .mattress-hero-title,
+  .pillow-hero-title,
+  .cushion-hero-title,
+  .cat-hero-title,
+  .page-hero-title,
+  .about-hero-title {
+    font-size: clamp(2rem, 3.4vw, 2.4rem) !important;
+    line-height: 1.2 !important;
+  }
 
   .contact-left-title,
   .contact-form-title,
   .dealer-card-title,
   .adv-section-title,
-  .regional-title { font-size: 1.8rem !important; }
+  .regional-title,
+  .locate-title-top,
+  .flyer-headline-center h2,
+  .popular-header h2,
+  .why-header-box h2,
+  .testimonial-right-content h2,
+  .process-col h2,
+  .benefits-section .good-mattress-title,
+  .section-title {
+    font-size: clamp(1.6rem, 2.6vw, 1.95rem) !important;
+    line-height: 1.25 !important;
+  }
 
-  .feature-row-content h3 { font-size: 1.45rem !important; }
+  .feature-row-content h3 { font-size: 1.35rem !important; }
   .feature-row-img-frame { height: 260px; }
+
+  /* Tablet Buttons: compact & proportionate */
+  .btn,
+  .btn-hero-explore,
+  .btn-enquire-pill,
+  .btn-know-more-pill,
+  .btn-locate-top,
+  .btn-more-details,
+  .btn-submit-green,
+  .btn-submit-navy,
+  .btn-hero-review,
+  .btn-help-call,
+  .btn-help-enquire,
+  .btn-side-review {
+    min-height: 38px !important;
+    font-size: 0.86rem !important;
+    padding: 9px 18px !important;
+  }
+  .btn-hero-watch {
+    min-height: 38px !important;
+    font-size: 0.84rem !important;
+  }
+
+  /* Tablet Balanced Spacing */
+  .flyer-highlights-section,
+  .why-choose-section,
+  .benefits-section,
+  .popular-products-section,
+  .testimonials-section,
+  .blog-section,
+  .locate-section,
+  .store-locator-section,
+  .process-contact-section,
+  .faq-section,
+  .about-section {
+    padding: 38px 0 !important;
+  }
+  .video-showcase-section,
+  .stats-counter-section {
+    padding: 30px 0 !important;
+  }
+
+  /* Flyer highlights tablet polish */
+  .flyer-top-banner { padding: 16px 20px; }
+  .flyer-benefits-strip > :last-child:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+    max-width: 280px;
+    width: 100%;
+    justify-self: center;
+    border-bottom: none;
+  }
 
   /* Footer: 2 columns, brand block full width */
   .footer-main-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 28px 24px; }
@@ -261,6 +684,22 @@
    SMALL TABLET + MOBILE (< 768px)
    =================================================================== */
 @media (max-width: 767px) {
+
+  /* ---------- Top Ticker & Header ---------- */
+  .topbar-ticker {
+    height: 36px !important;
+  }
+  .ticker-phrase {
+    font-size: 13px !important;
+    gap: 10px !important;
+  }
+  .header .header-inner {
+    height: 64px !important;
+    padding: 0 16px !important;
+  }
+  .header .header-logo-img {
+    height: 40px !important;
+  }
 
   /* ---------- Grids -> 1 column ---------- */
   .mattress-grid,
@@ -292,36 +731,481 @@
   }
   .product-card { width: 100%; }
 
+  /* ---------- Homepage Hero (Mobile: Crisp Full-Clarity Image on Top + Frosted Glass Text Card Overlapping Bottom + Compact Buttons Below) ---------- */
+  .hero-section {
+    min-height: auto !important;
+    background-color: #ffffff !important;
+  }
+  .hero-carousel-container {
+    min-height: auto !important;
+  }
+  .hero-section .hero-slide {
+    background-size: 100% 210px !important;
+    background-position: right top !important;
+    background-color: #ffffff !important;
+    min-height: auto !important;
+  }
+  .hero-section .hero-slide-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0) 0px,
+      rgba(0, 0, 0, 0) 145px,
+      rgba(255, 255, 255, 0.55) 190px,
+      #ffffff 210px
+    ) !important;
+  }
+  .hero-section .hero-slide-container {
+    padding: 158px 12px 6px !important;
+    min-height: auto !important;
+    display: block !important;
+  }
+  .hero-section .hero-content-wrap {
+    max-width: 100% !important;
+    width: 100% !important;
+    min-height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    background: rgba(255, 255, 255, 0.92) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    border: 1px solid rgba(28, 64, 124, 0.1) !important;
+    border-radius: 14px !important;
+    padding: 14px 14px 12px !important;
+    box-shadow: 0 8px 24px rgba(0, 43, 115, 0.1) !important;
+  }
+  .hero-section .hero-tag-row {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin-bottom: 5px !important;
+    gap: 6px !important;
+  }
+  .hero-section .hero-tag-text {
+    font-size: 0.68rem !important;
+    letter-spacing: 0.8px !important;
+    color: #1c7a01 !important;
+  }
+  .hero-section .hero-tag-line {
+    width: 22px !important;
+    background-color: #1c7a01 !important;
+  }
+  .hero-section .hero-main-title {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin-bottom: 6px !important;
+  }
+  .hero-section .hero-main-title .title-line-navy {
+    font-size: clamp(1.12rem, 4.4vw, 1.38rem) !important;
+    line-height: 1.2 !important;
+    color: #0f2b5c !important;
+  }
+  .hero-section .hero-main-title .title-line-green {
+    font-size: clamp(1.12rem, 4.4vw, 1.38rem) !important;
+    line-height: 1.2 !important;
+    color: #1c7a01 !important;
+  }
+  .hero-section .hero-main-desc {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 0 12px 0 !important;
+    font-size: 0.78rem !important;
+    line-height: 1.5 !important;
+    color: #334155 !important;
+    font-weight: 400 !important;
+    text-align: justify !important;
+  }
+  .hero-section .hero-features-strip {
+    display: none !important;
+  }
+  /* Compact Buttons Cleanly Below Text */
+  .hero-section .hero-cta-row {
+    margin: 0 !important;
+    background: transparent !important;
+    width: 100% !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+  }
+  .hero-section .btn-hero-explore {
+    flex: 0 1 auto !important;
+    width: auto !important;
+    padding: 8px 16px !important;
+    font-size: 0.8rem !important;
+    min-height: 36px !important;
+    border-radius: 6px !important;
+    gap: 6px !important;
+  }
+  .hero-section .btn-hero-watch {
+    flex: 0 1 auto !important;
+    width: auto !important;
+    padding: 6px 12px !important;
+    font-size: 0.78rem !important;
+    min-height: 36px !important;
+    border-radius: 6px !important;
+    background: #f8fafc !important;
+    border: 1px solid rgba(15, 43, 92, 0.22) !important;
+    gap: 7px !important;
+  }
+  .hero-section .watch-icon-circle {
+    width: 24px !important;
+    height: 24px !important;
+    font-size: 9px !important;
+    border-width: 1.5px !important;
+  }
+  .hero-section .hero-carousel-pagination {
+    padding: 8px 0 10px !important;
+    background: #ffffff !important;
+  }
+
+  /* ---------- Unified, Consistent Mobile Spacing Across ALL Pages ---------- */
+  .container {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  /* All Inner-Page Hero Banners */
+  .about-hero,
+  .adv-hero-banner,
+  .cart-hero,
+  .cat-hero,
+  .city-detail-hero,
+  .contact-hero-banner,
+  .cushion-hero-section,
+  .dealer-hero-banner,
+  .dealers-hero-banner,
+  .dealers-hero-wrap,
+  .faqs-hero-banner,
+  .mattress-hero-section,
+  .page-hero,
+  .pillow-hero-section {
+    padding: 28px 16px 26px !important;
+  }
+
+  /* All Content Sections Across Every Page */
+  .about-section,
+  .about-stats,
+  .about-cta-band,
+  .adv-page-wrap,
+  .benefits-section,
+  .blog-section,
+  .cart-page-section,
+  .cert-section-wrap,
+  .city-comfort-section,
+  .city-dealers-section,
+  .city-intro-section,
+  .city-nearby-section,
+  .city-products-section,
+  .city-why-section,
+  .contact-page-wrap,
+  .cushion-grid-wrap,
+  .dealer-locator-main,
+  .dealer-page-wrap,
+  .dealer-state-section,
+  .faq-section,
+  .faqs-page-wrap,
+  .flyer-highlights-section,
+  .gallery-section-wrap,
+  .guarantee-page-wrap,
+  .guarantee-section,
+  .locate-section,
+  .mattress-grid-wrap,
+  .pdetail-wrap,
+  .pillow-grid-wrap,
+  .popular-products-section,
+  .process-contact-section,
+  .prod-grid-wrap,
+  .products-page-wrap,
+  .store-locator-section,
+  .testimonials-section,
+  .trust-brand-section,
+  .why-choose-section {
+    padding-top: 26px !important;
+    padding-bottom: 26px !important;
+  }
+
+  .video-showcase-section,
+  .stats-counter-section {
+    padding-top: 22px !important;
+    padding-bottom: 22px !important;
+  }
+
+  /* Margin-Wrapped Sections */
+  .regional-enquiry-wrap,
+  .map-section-wrap,
+  .tech-rows-wrap,
+  .blog-article-wrapper {
+    margin-top: 20px !important;
+    margin-bottom: 24px !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  /* Consistent Grid & Flex Gaps */
+  .benefits-grid,
+  .why-icons-grid,
+  .arch-cards-row,
+  .testimonials-grid,
+  .process-contact-grid,
+  .about-unlock-grid,
+  .about-why-grid,
+  .about-mv-grid,
+  .mattress-grid,
+  .pillow-grid,
+  .cushion-grid,
+  .prod-grid,
+  .products-grid,
+  .popular-products-grid,
+  .reviews-grid,
+  .dealers-grid,
+  .regional-cards-grid,
+  .grid-3-col,
+  .grid-2-col,
+  .pdetail-grid,
+  .contact-grid-container,
+  .dealer-grid-container,
+  .adv-top-grid,
+  .cert-grid,
+  .gallery-grid {
+    gap: 16px !important;
+  }
+
+  /* Compact Card Padding on Mobile */
+  .why-card,
+  .why-card-item,
+  .about-mv-card,
+  .about-qa-block,
+  .about-testimonial-card,
+  .guarantee-banner-card,
+  .blog-featured-body,
+  .enquiry-form-card,
+  .locate-main-card,
+  .contact-left-card,
+  .contact-form-card,
+  .dealer-left-card,
+  .dealer-form-card,
+  .adv-content-card,
+  .review-card {
+    padding: 18px 16px !important;
+  }
+
+  /* Get In Touch / Enquiry Form — Eliminate Double Gaps on Mobile */
+  .enquiry-form-card h2 {
+    margin-bottom: 14px !important;
+  }
+  .enquiry-form-card .form-row {
+    grid-template-columns: 1fr !important;
+    gap: 0 !important;
+  }
+  .enquiry-form-card .form-group {
+    margin-bottom: 12px !important;
+  }
+  .enquiry-form-card .form-label {
+    margin-bottom: 5px !important;
+    font-size: 0.85rem !important;
+  }
+  .enquiry-form-card .form-input,
+  .enquiry-form-card .form-select,
+  .enquiry-form-card .form-textarea {
+    min-height: 42px !important;
+    padding: 9px 12px !important;
+  }
+  .enquiry-form-card .field-error-msg:empty {
+    display: none !important;
+  }
+
+  /* Section Headers & Intro Margins */
+  .section-header,
+  .popular-header,
+  .why-header-box,
+  .locate-top-header,
+  .about-mv-header,
+  .flyer-headline-center,
+  .popular-products-heading,
+  .guarantee-header {
+    margin-bottom: 18px !important;
+  }
+  .good-mattress-points {
+    margin-bottom: 16px !important;
+    gap: 10px 12px !important;
+  }
+  .good-mattress-desc {
+    margin-bottom: 14px !important;
+  }
+  .about-trust-banner {
+    margin-bottom: 22px !important;
+    padding: 20px 16px !important;
+    gap: 14px !important;
+  }
+
+  /* Footer Compact Mobile Spacing */
+  .footer {
+    padding: 28px 0 18px !important;
+  }
+  .footer-main-grid {
+    gap: 18px !important;
+  }
+  .footer-bottom-bar {
+    margin-top: 18px !important;
+    padding-top: 14px !important;
+  }
+
+  /* ---------- Homepage Flyer Highlights & Locate Us ---------- */
+  .flyer-top-banner {
+    padding: 14px;
+    gap: 10px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    justify-content: center;
+    text-align: center;
+  }
+  .flyer-brand-badges {
+    justify-content: center;
+    gap: 10px;
+  }
+  .made-in-india-pill,
+  .license-pill {
+    font-size: 0.78rem;
+    padding: 7px 12px;
+    border-radius: 12px;
+    text-align: center;
+    line-height: 1.35;
+  }
+  .made-in-india-pill img {
+    height: 24px;
+  }
+  .flyer-double-side-badge {
+    font-size: 0.78rem;
+    padding: 7px 14px;
+    letter-spacing: 0.4px;
+    line-height: 1.35;
+  }
+  .flyer-headline-center {
+    margin-bottom: 24px;
+  }
+  .flyer-pillars-grid {
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .flyer-pillar-card {
+    padding: 18px 16px;
+  }
+  .flyer-pillar-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+  }
+  .flyer-pillar-card h3 {
+    font-size: 0.98rem;
+  }
+  .flyer-benefits-strip {
+    padding: 18px 14px;
+    gap: 10px;
+    border-radius: 14px;
+  }
+  .flyer-benefits-strip > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    border-bottom: none;
+  }
+  .flyer-benefit-box h4 {
+    font-size: 0.8rem;
+  }
+  .flyer-benefit-box span {
+    font-size: 0.76rem;
+  }
+
+  /* Homepage Testimonials slider controls (prevents 320px dot overflow) */
+  .testimonial-slider-controls {
+    justify-content: center;
+    gap: 12px 14px;
+    margin-top: 18px;
+  }
+  .t-slider-btn {
+    width: 44px;
+    height: 44px;
+    font-size: 0.92rem;
+  }
+  .t-slider-dots {
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .t-slider-dot {
+    width: 9px;
+    height: 9px;
+  }
+  .t-slider-dot.active {
+    width: 22px;
+  }
+  .t-all-reviews-link {
+    min-height: 44px;
+    padding: 6px 10px;
+    font-size: 0.9rem;
+  }
+
+  /* Homepage Locate Us section */
+  .locate-top-header {
+    margin-bottom: 28px;
+  }
+  .locate-desc-top {
+    font-size: 0.94rem;
+    margin-bottom: 18px;
+  }
+  .locate-grid-cities {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: minmax(165px, auto);
+    gap: 12px;
+  }
+  .locate-city-card {
+    min-height: 165px;
+  }
+  .locate-city-card .city-info {
+    bottom: 14px;
+    left: 14px;
+  }
+  .locate-city-card .city-name {
+    font-size: 1.12rem;
+    margin-bottom: 2px;
+  }
+  .locate-city-card .store-count {
+    font-size: 0.82rem;
+  }
+
   /* ---------- Section spacing ---------- */
   .contact-hero-banner,
   .dealer-hero-banner,
   .faqs-hero-banner,
   .adv-hero-banner,
-  .dealers-hero-wrap { padding: 44px 16px 48px; }
+  .dealers-hero-wrap,
+  .cart-hero { padding: 40px 16px 42px; }
 
   .mattress-hero-section,
   .pillow-hero-section,
   .cushion-hero-section,
   .cat-hero,
-  .page-hero { padding: 44px 16px 40px; }
+  .page-hero { padding: 40px 16px 36px; }
 
   .contact-page-wrap,
   .dealer-page-wrap,
   .faqs-page-wrap,
   .adv-page-wrap,
-  .guarantee-page-wrap { padding: 32px 16px 48px; }
+  .guarantee-page-wrap,
+  .cart-page-section { padding: 32px 16px 48px; }
 
   .mattress-grid-wrap,
   .pillow-grid-wrap,
   .cushion-grid-wrap,
   .prod-grid-wrap,
-  .pdetail-wrap { padding: 32px 0 48px; }
+  .pdetail-wrap { padding: 28px 0 48px; }
 
-  .testimonials-section { padding: 40px 0 56px !important; }
-  .cert-section-wrap { padding: 40px 16px 48px; }
-  .tech-rows-wrap { padding: 0 16px 40px; }
-  .regional-enquiry-wrap { margin: 40px auto 48px; padding: 0 16px; }
-  .map-section-wrap { margin-bottom: 48px; padding: 0 16px; }
+  .testimonials-section { padding: 40px 0 52px !important; }
+  .cert-section-wrap { padding: 36px 16px 44px; }
+  .tech-rows-wrap { padding: 0 16px 36px; }
+  .regional-enquiry-wrap { margin: 36px auto 44px; padding: 0 16px; }
+  .map-section-wrap { margin-bottom: 44px; padding: 0 16px; }
   .dealers-main-container,
   .blog-article-wrapper { padding: 0 16px; }
 
@@ -330,27 +1214,28 @@
   .contact-form-card,
   .dealer-left-card,
   .dealer-form-card,
-  .adv-content-card { padding: 24px 18px; border-radius: 16px; }
+  .adv-content-card { padding: 22px 16px; border-radius: 16px; }
   .dealer-left-card,
   .sidebar-sticky-wrap { position: static; }
   .sidebar-widget-card,
-  .cta-navy-card { padding: 22px 18px; }
-  .feature-row-card { padding: 20px 18px; }
-  .faq-search-card { padding: 18px; }
-  .faq-help-cta-card { padding: 24px 18px; flex-direction: column; align-items: flex-start; }
-  .review-card { padding: 22px 18px; }
+  .cta-navy-card { padding: 20px 16px; }
+  .feature-row-card { padding: 18px 16px; }
+  .faq-search-card { padding: 16px; }
+  .faq-help-cta-card { padding: 22px 16px; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .review-card { padding: 20px 16px; }
   .mattress-card-body,
   .pillow-card-body,
   .cushion-card-body,
-  .prod-card-body { padding: 20px 18px; }
-  .pdetail-gallery { padding: 14px; border-radius: 18px; }
-  .pdetail-specs-table { padding: 12px 16px; }
-  .state-contact-card { padding: 18px; }
-  .satisfaction-box { padding: 18px; }
-  .info-card-item { padding: 16px; gap: 12px; }
+  .prod-card-body { padding: 18px 16px; }
+  .pdetail-gallery { padding: 14px; border-radius: 16px; }
+  .pdetail-specs-table { padding: 12px 14px; }
+  .pdetail-variant-box { padding: 16px; border-radius: 14px; }
+  .state-contact-card { padding: 18px 16px; }
+  .satisfaction-box { padding: 16px; }
+  .info-card-item { padding: 14px; gap: 12px; }
   .benefit-item { padding: 14px; }
   .dealer-help-box,
-  .tollfree-highlight-card { padding: 18px; }
+  .tollfree-highlight-card { padding: 16px; }
   .map-card-frame { padding: 10px; }
   .no-faq-results { padding: 24px 16px; }
 
@@ -360,22 +1245,49 @@
   .pdetail-thumb { width: 64px; height: 64px; }
   .variant-select-grid { grid-template-columns: 1fr; }
   .cart-page-layout { grid-template-columns: 1fr; }
+  .cart-page-toolbar { padding: 12px 14px; flex-wrap: wrap; gap: 8px; }
   .cart-page-item { grid-template-columns: 82px 1fr; gap: 14px; padding: 16px; }
   .cart-page-thumb-wrap img { width: 82px; height: 82px; }
   .cart-page-item-actions { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; width: 100%; border-top: 1px solid #f1f5f9; padding-top: 12px; }
-  .cart-page-summary { position: static; }
+  .cart-page-summary { position: static; padding: 20px 16px; }
   .mattress-card-img-wrap,
   .pillow-card-img-wrap,
   .cushion-card-img-wrap,
-  .prod-img-box { height: 220px; }
+  .prod-img-box {
+    height: auto !important;
+    aspect-ratio: 4 / 3 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+  .mattress-card-img-wrap img,
+  .pillow-card-img-wrap img,
+  .cushion-card-img-wrap img,
+  .prod-img-box img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    display: block !important;
+  }
+
+  .popular-prod-card .card-box-title {
+    font-size: 1.25rem !important;
+  }
+  .popular-prod-card .card-box-desc {
+    font-size: 0.9rem !important;
+    margin-bottom: 14px !important;
+  }
+  .popular-prod-card .card-box-action {
+    justify-content: flex-start !important;
+  }
   .feature-row-img-frame { height: 220px; }
   .city-card-img { height: 200px; }
   .grid-1-col .city-card-img { height: 220px; }
-  .map-iframe { height: 300px; }
+  .map-iframe { height: 280px; }
   .leaf-bg-left,
   .leaf-bg-right { display: none; }
 
-  /* ---------- Typography: page titles (h1) ---------- */
+  /* ---------- Typography Hierarchy: Page Main Titles (H1: 26–33px) ---------- */
   .contact-hero-title,
   .dealer-hero-title,
   .faqs-hero-title,
@@ -388,12 +1300,31 @@
   .dealers-hero-wrap h1,
   .pdetail-title,
   .blog-article-title,
-  .page-main-title {
-    font-size: clamp(1.6rem, 6.2vw, 1.8rem) !important;
-    line-height: 1.25 !important;
+  .page-main-title,
+  .about-hero-title,
+  .popular-products-heading h1,
+  .cart-hero h1 {
+    font-size: clamp(1.65rem, 6.2vw, 2rem) !important;
+    line-height: 1.22 !important;
   }
 
-  /* Section titles (h2) */
+  /* ---------- Typography Hierarchy: Section Titles (H2: 21–26px) ---------- */
+  .section-title,
+  .why-header-box h2,
+  .guarantee-banner-card h2,
+  .split-product-text h2,
+  .testimonial-right-content h2,
+  .process-col h2,
+  .blog-featured-body h2,
+  .locator-green-box h2,
+  .locate-title,
+  .locate-title-top,
+  .about-text h2,
+  .natural-latex-highlight-banner h2,
+  .about-cta-text h2,
+  .popular-header h2,
+  .benefits-section .good-mattress-title,
+  .flyer-headline-center h2,
   .contact-left-title,
   .contact-form-title,
   .regional-title,
@@ -405,27 +1336,37 @@
   .state-title-green,
   .section-divider-banner h2,
   .cta-widget-title,
-  .faq-help-content h3 {
-    font-size: clamp(1.5rem, 5.6vw, 1.7rem) !important;
-    line-height: 1.3 !important;
+  .faq-help-content h3,
+  .cart-page-summary h2 {
+    font-size: clamp(1.32rem, 5vw, 1.58rem) !important;
+    line-height: 1.28 !important;
   }
-  .contact-left-title { margin-bottom: 20px !important; }
+  .contact-left-title { margin-bottom: 18px !important; }
 
-  /* Card titles (h3) */
-  .feature-row-content h3 { font-size: 1.3rem !important; }
+  /* ---------- Typography Hierarchy: Card & Sub Headings (H3/H4: 17–20px) ---------- */
+  .feature-row-content h3,
+  .pdetail-why-text h3,
+  .pdetail-add-card h3 { font-size: 1.22rem !important; line-height: 1.3 !important; }
+
   .mattress-card-title,
   .pillow-card-title,
   .cushion-card-title,
-  .prod-title { font-size: 1.3rem; }
-  .pdetail-price { font-size: 1.8rem; }
+  .prod-title,
+  .arch-product-body h3,
+  .card-box-title { font-size: 1.2rem !important; line-height: 1.28 !important; }
+
+  .pdetail-price { font-size: 1.65rem; }
+  .pdetail-compare-price { font-size: 1.05rem; }
   .benefits-heading,
   .widget-header-title,
-  .pdetail-highlights h3 { font-size: 1.15rem !important; }
-  .faq-question-title { font-size: 0.98rem !important; gap: 10px; }
-  .city-bar-green,
-  .city-bar-blue { font-size: 18px !important; padding: 14px 16px !important; }
+  .pdetail-highlights h3,
+  .variant-section-title { font-size: 1.1rem !important; }
 
-  /* Body copy */
+  .faq-question-title { font-size: 0.96rem !important; gap: 10px; line-height: 1.4; }
+  .city-bar-green,
+  .city-bar-blue { font-size: 1rem !important; padding: 12px 14px !important; }
+
+  /* ---------- Body Copy (Compact, Readable Mobile Sizing) ---------- */
   .contact-hero-sub,
   .dealer-hero-sub,
   .faqs-hero-sub,
@@ -436,6 +1377,9 @@
   .cat-hero-desc,
   .page-hero-desc,
   .pdetail-desc,
+  .pdetail-why-text p,
+  .pdetail-add-card p,
+  .pdetail-add-list li,
   .adv-body-text,
   .feature-row-content p,
   .review-text,
@@ -450,9 +1394,13 @@
   .highlight-list li,
   .page-sub-title,
   .faq-help-content p,
-  .cta-widget-sub {
-    font-size: 0.94rem;
-    line-height: 1.6;
+  .cta-widget-sub,
+  .flyer-headline-center p,
+  .why-header-box p,
+  .benefits-section .good-mattress-desc,
+  .cart-hero p {
+    font-size: 0.86rem !important;
+    line-height: 1.56 !important;
   }
 
   /* Hero feature pills wrap neatly */
@@ -460,27 +1408,48 @@
   .dealer-hero-features,
   .faqs-hero-features,
   .adv-hero-features { gap: 8px; }
-  .feature-pill { padding: 7px 14px; font-size: 0.82rem; }
+  .feature-pill { padding: 7px 12px; font-size: 0.8rem; }
 
   /* FAQ accordion */
-  .faq-item-header { padding: 16px; gap: 10px; }
-  .faq-item-body { padding: 0 16px 18px !important; }
-  .faq-item-card.active .faq-item-body { padding: 0 16px 18px !important; }
-  .faq-num-badge { width: 28px; height: 28px; flex-shrink: 0; }
+  .faq-item-header { padding: 14px 16px; gap: 10px; min-height: 52px; }
+  .faq-item-body { padding: 0 16px 16px !important; }
+  .faq-item-card.active .faq-item-body { padding: 0 16px 16px !important; }
+  .faq-num-badge { width: 28px; height: 28px; flex-shrink: 0; font-size: 0.82rem; }
 
-  /* ---------- Buttons & touch targets ---------- */
-  .pdetail-actions { gap: 12px; }
+  /* ---------- Product Detail Tabs & MYDEN Banner ---------- */
+  .pdetail-extra-wrap { margin-top: 36px; }
+  .pdetail-myden-banner { padding: 20px 14px 26px; }
+  .pdetail-myden-label { font-size: 1.08rem; }
+  .pdetail-myden-img { height: 50px; }
+  .pdetail-tabs-bar { margin-bottom: 22px; }
+  .pdetail-tab-btn {
+    min-height: 46px;
+    padding: 12px 14px;
+    font-size: 0.94rem;
+  }
+  .pdetail-why-row { padding: 18px 16px; gap: 18px; }
+  .pdetail-add-card { padding: 20px 16px; }
+
+  /* ---------- Buttons (Proportionate & Compact on Mobile) ---------- */
+  .pdetail-actions { gap: 8px; }
   .pdetail-actions > a,
   .pdetail-actions > button,
   .faq-help-buttons > a,
   .tollfree-call-btn,
   .helpline-call-btn,
   .btn-side-review {
-    flex: 1 1 100%;
-    width: 100%;
+    flex: 0 1 auto;
+    width: auto;
     justify-content: center;
   }
+  .faq-help-buttons {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .btn,
   .btn-buy-now,
+  .btn-add-cart,
   .btn-enquire,
   .btn-more-details,
   .btn-help-call,
@@ -488,17 +1457,48 @@
   .btn-side-review,
   .tollfree-call-btn,
   .helpline-call-btn,
-  .upload-btn-navy,
   .btn-hero-review,
   .btn-submit-green,
   .btn-submit-navy,
-  .state-call-pill {
-    min-height: 44px;
+  .btn-locate-top,
+  .btn-enquire-pill,
+  .btn-know-more-pill,
+  .state-call-pill,
+  .card-shop-now-btn {
+    min-height: 36px !important;
+    font-size: 0.82rem !important;
+    padding: 8px 16px !important;
+    line-height: 1.3 !important;
   }
+
+  .btn-sm {
+    min-height: 34px !important;
+    padding: 7px 14px !important;
+    font-size: 0.8rem !important;
+  }
+
   .btn-add-cart,
   .btn-buy-now,
-  .btn-enquire { padding: 12px 20px; font-size: 1rem; min-height: 46px; }
-  .upload-btn-navy { width: 100%; justify-content: center; }
+  .btn-enquire {
+    min-height: 38px !important;
+    padding: 8px 15px !important;
+    font-size: 0.82rem !important;
+  }
+
+  .about-why-ctas .btn,
+  .split-product-text .btn,
+  .guarantee-banner-card .btn {
+    width: auto !important;
+  }
+
+  .upload-btn-navy {
+    width: 100% !important;
+    min-height: 46px !important;
+    height: auto !important;
+    padding: 11px 18px !important;
+    font-size: 0.92rem !important;
+    justify-content: center !important;
+  }
 
   .info-card-content a,
   .terms-check-row label a,
@@ -509,17 +1509,18 @@
     min-height: 44px;
   }
 
-  /* ---------- Forms: full width, 44px+ targets ---------- */
+  /* ---------- Forms: full width, 46px+ targets ---------- */
   .form-group-field input,
   .form-group-field select,
   .form-group-field textarea,
   .blog-comment-input,
   .faq-search-input,
-  .search-input-box {
+  .search-input-box,
+  .variant-select {
     width: 100%;
     max-width: none;
     min-height: 46px;
-    font-size: 16px; /* stops iOS zoom-on-focus */
+    font-size: 16px; /* prevents iOS zoom-on-focus */
   }
   .phone-input-wrap { min-height: 48px; }
   .terms-check-row { align-items: flex-start; }
@@ -530,54 +1531,6 @@
   /* ---------- Footer: 1 column ---------- */
   .footer-main-grid { grid-template-columns: 1fr !important; gap: 24px; }
   .footer-office-col { grid-column: auto; }
-}
-
-/* ===================================================================
-   MOBILE (<= 480px)
-   =================================================================== */
-@media (max-width: 480px) {
-  .pdetail-main-img { height: 220px; object-fit: contain; }
-  .pdetail-why-row { grid-template-columns: 1fr; gap: 18px; padding: 18px; }
-  .pdetail-why-text h3 { font-size: 1.25rem; }
-  .pdetail-tabs-bar { grid-template-columns: 1fr; }
-  .pdetail-tab-btn { padding: 13px 16px; font-size: 0.96rem; }
-  .pdetail-add-card { padding: 20px 18px; }
-  .cart-drawer-actions { grid-template-columns: 1fr; }
-  .shop-toast { left: 16px; right: 16px; bottom: 16px; max-width: none; }
-  .mattress-card-img-wrap,
-  .pillow-card-img-wrap,
-  .cushion-card-img-wrap,
-  .prod-img-box { height: 200px; }
-  .spec-row { font-size: 0.88rem; }
-  .info-icon-box { width: 42px; height: 42px; font-size: 1.05rem; }
-  .contact-header-icon,
-  .dealer-header-badge { width: 52px; height: 52px; font-size: 1.4rem; }
-}
-
-/* ===================================================================
-   SHARED: headings capped at 1.8rem on mobile (spec 1.5–1.8rem)
-   =================================================================== */
-@media (max-width: 767px) {
-  .section-title,
-  .why-header-box h2,
-  .guarantee-banner-card h2,
-  .split-product-text h2,
-  .testimonial-right-content h2,
-  .process-col h2,
-  .blog-featured-body h2,
-  .locator-green-box h2,
-  .locate-title,
-  .about-text h2,
-  .natural-latex-highlight-banner h2,
-  .popular-products-heading h1,
-  .about-cta-text h2,
-  .popular-header h2,
-  .benefits-section .good-mattress-title,
-  .about-hero-title {
-    font-size: clamp(1.5rem, 6vw, 1.8rem) !important;
-  }
-
-  /* Footer icon rows: icon beside label, text baselines aligned */
   .footer-office-col .footer-office-address {
     display: flex !important;
     align-items: flex-start !important;
@@ -591,4 +1544,413 @@
   }
   .footer-office-col .footer-office-address i,
   .footer-office-col .footer-contact-item i { margin-right: 0 !important; }
+}
+
+/* ===================================================================
+   MOBILE (361px – 480px: 375, 390, 414, 430)
+   =================================================================== */
+@media (max-width: 480px) {
+  /* Crisp Mobile Typography */
+  .contact-hero-title,
+  .dealer-hero-title,
+  .faqs-hero-title,
+  .adv-hero-title,
+  .mattress-hero-title,
+  .pillow-hero-title,
+  .cushion-hero-title,
+  .cat-hero-title,
+  .page-hero-title,
+  .dealers-hero-wrap h1,
+  .pdetail-title,
+  .blog-article-title,
+  .page-main-title,
+  .about-hero-title,
+  .popular-products-heading h1,
+  .cart-hero h1 {
+    font-size: clamp(1.6rem, 6.4vw, 1.88rem) !important;
+    line-height: 1.22 !important;
+  }
+
+  .section-title,
+  .why-header-box h2,
+  .guarantee-banner-card h2,
+  .split-product-text h2,
+  .testimonial-right-content h2,
+  .process-col h2,
+  .blog-featured-body h2,
+  .locator-green-box h2,
+  .locate-title,
+  .locate-title-top,
+  .about-text h2,
+  .natural-latex-highlight-banner h2,
+  .about-cta-text h2,
+  .popular-header h2,
+  .benefits-section .good-mattress-title,
+  .flyer-headline-center h2,
+  .contact-left-title,
+  .contact-form-title,
+  .regional-title,
+  .dealer-card-title,
+  .adv-section-title,
+  .cert-title,
+  .gallery-title,
+  .state-title-blue,
+  .state-title-green,
+  .section-divider-banner h2,
+  .cta-widget-title,
+  .faq-help-content h3,
+  .cart-page-summary h2 {
+    font-size: clamp(1.28rem, 5vw, 1.48rem) !important;
+    line-height: 1.28 !important;
+  }
+
+  /* Small Mobile Frosted Hero Card & Compact Buttons */
+  .hero-section .hero-slide {
+    background-size: 100% 195px !important;
+  }
+  .hero-section .hero-slide-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0) 0px,
+      rgba(0, 0, 0, 0) 135px,
+      rgba(255, 255, 255, 0.55) 175px,
+      #ffffff 195px
+    ) !important;
+  }
+  .hero-section .hero-slide-container {
+    padding: 146px 10px 4px !important;
+  }
+  .hero-section .hero-content-wrap {
+    padding: 12px 12px 10px !important;
+  }
+  .hero-section .hero-tag-text {
+    font-size: 0.64rem !important;
+  }
+  .hero-section .hero-main-title .title-line-navy,
+  .hero-section .hero-main-title .title-line-green {
+    font-size: clamp(1.04rem, 4.5vw, 1.24rem) !important;
+  }
+  .hero-section .hero-main-desc {
+    font-size: 0.75rem !important;
+    margin-bottom: 10px !important;
+  }
+  .hero-section .btn-hero-explore {
+    font-size: 0.76rem !important;
+    padding: 7px 14px !important;
+    min-height: 34px !important;
+  }
+  .hero-section .btn-hero-watch {
+    font-size: 0.75rem !important;
+    padding: 6px 10px !important;
+    min-height: 34px !important;
+    gap: 6px !important;
+  }
+  .hero-section .watch-icon-circle {
+    width: 22px !important;
+    height: 22px !important;
+    font-size: 8px !important;
+  }
+
+  /* Compact, proportionate mobile buttons */
+  .btn,
+  .btn-enquire-pill,
+  .btn-know-more-pill,
+  .btn-locate-top,
+  .btn-buy-now,
+  .btn-add-cart,
+  .btn-enquire,
+  .btn-more-details,
+  .btn-help-call,
+  .btn-help-enquire,
+  .btn-side-review,
+  .tollfree-call-btn,
+  .helpline-call-btn,
+  .btn-hero-review,
+  .btn-submit-green,
+  .btn-submit-navy,
+  .state-call-pill {
+    font-size: 0.78rem !important;
+    padding: 7px 14px !important;
+    min-height: 34px !important;
+  }
+
+  /* Small Mobile Unified Spacing Across All Pages */
+  .container {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+  .about-hero,
+  .adv-hero-banner,
+  .cart-hero,
+  .cat-hero,
+  .city-detail-hero,
+  .contact-hero-banner,
+  .cushion-hero-section,
+  .dealer-hero-banner,
+  .dealers-hero-banner,
+  .dealers-hero-wrap,
+  .faqs-hero-banner,
+  .mattress-hero-section,
+  .page-hero,
+  .pillow-hero-section {
+    padding: 22px 14px 20px !important;
+  }
+  .about-section,
+  .about-stats,
+  .about-cta-band,
+  .adv-page-wrap,
+  .benefits-section,
+  .blog-section,
+  .cart-page-section,
+  .cert-section-wrap,
+  .city-comfort-section,
+  .city-dealers-section,
+  .city-intro-section,
+  .city-nearby-section,
+  .city-products-section,
+  .city-why-section,
+  .contact-page-wrap,
+  .cushion-grid-wrap,
+  .dealer-locator-main,
+  .dealer-page-wrap,
+  .dealer-state-section,
+  .faq-section,
+  .faqs-page-wrap,
+  .flyer-highlights-section,
+  .gallery-section-wrap,
+  .guarantee-page-wrap,
+  .guarantee-section,
+  .locate-section,
+  .mattress-grid-wrap,
+  .pdetail-wrap,
+  .pillow-grid-wrap,
+  .popular-products-section,
+  .process-contact-section,
+  .prod-grid-wrap,
+  .products-page-wrap,
+  .store-locator-section,
+  .testimonials-section,
+  .trust-brand-section,
+  .why-choose-section {
+    padding-top: 22px !important;
+    padding-bottom: 22px !important;
+  }
+  .benefits-grid,
+  .why-icons-grid,
+  .arch-cards-row,
+  .testimonials-grid,
+  .process-contact-grid,
+  .about-unlock-grid,
+  .about-why-grid,
+  .about-mv-grid,
+  .mattress-grid,
+  .pillow-grid,
+  .cushion-grid,
+  .prod-grid,
+  .products-grid,
+  .popular-products-grid,
+  .reviews-grid,
+  .dealers-grid,
+  .grid-3-col,
+  .grid-2-col,
+  .pdetail-grid,
+  .contact-grid-container,
+  .dealer-grid-container {
+    gap: 14px !important;
+  }
+
+  .pdetail-main-img { height: 220px; object-fit: contain; }
+  .pdetail-why-row { grid-template-columns: 1fr; gap: 16px; padding: 16px; }
+  .pdetail-why-text h3 { font-size: 1.15rem !important; }
+  .pdetail-tabs-bar { grid-template-columns: 1fr; }
+  .pdetail-tab-btn { padding: 12px 14px; font-size: 0.92rem; min-height: 44px; }
+  .pdetail-add-card { padding: 18px 16px; }
+  .cart-drawer-actions { grid-template-columns: 1fr; }
+  .shop-toast { left: 16px; right: 16px; bottom: 16px; max-width: none; }
+  .spec-row { font-size: 0.88rem; }
+  .info-icon-box { width: 42px; height: 42px; font-size: 1.05rem; }
+  .contact-header-icon,
+  .dealer-header-badge { width: 50px; height: 50px; font-size: 1.35rem; }
+}
+
+/* ===================================================================
+   NARROW MOBILE (<= 360px: 320, 360)
+   =================================================================== */
+@media (max-width: 360px) {
+  .topbar-ticker { height: 34px !important; }
+  .ticker-phrase { font-size: 12.5px !important; }
+
+  .container {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  /* Narrow Mobile Typography (never overflows 320px) */
+  .contact-hero-title,
+  .dealer-hero-title,
+  .faqs-hero-title,
+  .adv-hero-title,
+  .mattress-hero-title,
+  .pillow-hero-title,
+  .cushion-hero-title,
+  .cat-hero-title,
+  .page-hero-title,
+  .dealers-hero-wrap h1,
+  .pdetail-title,
+  .blog-article-title,
+  .page-main-title,
+  .about-hero-title,
+  .popular-products-heading h1,
+  .cart-hero h1 {
+    font-size: clamp(1.48rem, 6.8vw, 1.66rem) !important;
+    line-height: 1.24 !important;
+  }
+
+  .section-title,
+  .why-header-box h2,
+  .guarantee-banner-card h2,
+  .split-product-text h2,
+  .testimonial-right-content h2,
+  .process-col h2,
+  .blog-featured-body h2,
+  .locator-green-box h2,
+  .locate-title,
+  .locate-title-top,
+  .about-text h2,
+  .natural-latex-highlight-banner h2,
+  .about-cta-text h2,
+  .popular-header h2,
+  .benefits-section .good-mattress-title,
+  .flyer-headline-center h2,
+  .contact-left-title,
+  .contact-form-title,
+  .regional-title,
+  .dealer-card-title,
+  .adv-section-title,
+  .cert-title,
+  .gallery-title,
+  .state-title-blue,
+  .state-title-green,
+  .section-divider-banner h2,
+  .cta-widget-title,
+  .faq-help-content h3,
+  .cart-page-summary h2 {
+    font-size: clamp(1.22rem, 5.2vw, 1.36rem) !important;
+    line-height: 1.3 !important;
+  }
+
+  .pdetail-desc,
+  .adv-body-text,
+  .review-text,
+  .faq-item-body,
+  .blog-article-content,
+  .contact-hero-sub,
+  .dealer-hero-sub,
+  .faqs-hero-sub,
+  .adv-hero-sub,
+  .mattress-hero-desc,
+  .pillow-hero-desc,
+  .cushion-hero-desc,
+  .cat-hero-desc,
+  .page-hero-desc,
+  .flyer-headline-center p,
+  .why-header-box p,
+  .benefits-section .good-mattress-desc,
+  .t-card-item p,
+  .locate-desc-top {
+    font-size: 0.82rem !important;
+  }
+
+  /* Narrow Mobile Buttons: compact padding & crisp text */
+  .btn,
+  .btn-enquire-pill,
+  .btn-know-more-pill,
+  .btn-locate-top,
+  .btn-buy-now,
+  .btn-add-cart,
+  .btn-enquire,
+  .btn-more-details,
+  .btn-help-call,
+  .btn-help-enquire,
+  .btn-side-review,
+  .tollfree-call-btn,
+  .helpline-call-btn,
+  .btn-hero-review,
+  .btn-submit-green,
+  .btn-submit-navy,
+  .upload-btn-navy,
+  .state-call-pill,
+  .pdetail-tab-btn,
+  .mobile-drawer-locate-btn {
+    font-size: 0.75rem !important;
+    padding: 7px 12px !important;
+    min-height: 32px !important;
+  }
+
+  .hero-section .hero-slide {
+    background-size: 100% 175px !important;
+  }
+  .hero-section .hero-slide-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0) 0px,
+      rgba(0, 0, 0, 0) 120px,
+      rgba(255, 255, 255, 0.55) 158px,
+      #ffffff 175px
+    ) !important;
+  }
+  .hero-section .hero-slide-container {
+    padding: 132px 10px 4px !important;
+  }
+  .hero-section .hero-main-title .title-line-navy,
+  .hero-section .hero-main-title .title-line-green {
+    font-size: 0.98rem !important;
+  }
+  .hero-section .hero-main-desc {
+    font-size: 0.72rem !important;
+  }
+  .hero-section .hero-cta-row {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+  .hero-section .btn-hero-explore {
+    width: auto !important;
+    font-size: 0.72rem !important;
+    padding: 6px 12px !important;
+    min-height: 32px !important;
+  }
+  .hero-section .btn-hero-watch {
+    width: auto !important;
+    font-size: 0.72rem !important;
+    padding: 5px 10px !important;
+    min-height: 32px !important;
+  }
+
+  /* Single-column grids on 320px where 2-col gets cramped */
+  .locate-grid-cities {
+    grid-template-columns: 1fr;
+    grid-auto-rows: minmax(155px, auto);
+  }
+  .locate-city-card {
+    min-height: 155px;
+  }
+  .flyer-benefits-strip {
+    grid-template-columns: 1fr;
+    padding: 16px 12px;
+  }
+  .about-stats-grid {
+    grid-template-columns: 1fr;
+  }
+  .pdetail-price { font-size: 1.5rem; }
+  .pdetail-qty-row { flex-wrap: wrap; gap: 10px; }
+  .cart-page-item {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+  .cart-page-thumb-wrap img {
+    width: 100%;
+    height: 160px;
+    object-fit: contain;
+  }
 }
